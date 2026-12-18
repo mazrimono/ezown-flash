@@ -112,6 +112,18 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    @keyframes boltZap {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.22) rotate(-10deg); }
+      60% { transform: scale(0.96) rotate(6deg); }
+    }
+    .bolt-zap {
+      animation: boltZap 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-interactive:hover .brand-bolt {
+      transform: scale(1.12) rotate(-6deg);
+    }
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased">
@@ -119,53 +131,47 @@
   <!-- Responsive Web & Mobile App Shell -->
   <div class="min-h-screen bg-[#F8FAFC] pb-24 lg:pb-12">
 
-    <!-- 1. CLEAN CUSTOMER-FACING HEADER + DISCREET 1 UNIT/DAY TRACKER -->
-    <header class="sticky top-0 z-30 bg-[#0055FF] text-white shadow-md">
-      <div class="h-1 w-full bg-[#FF6600]"></div>
+    <!-- 1. INTERACTIVE EZOWN FLASH BRAND HEADER + OFFICIAL UNIFI | TM80 LOGO -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-[#0044CC] via-[#0055FF] to-[#0047DB] text-white shadow-md">
+      <div class="h-1.5 w-full bg-[#FF6600]"></div>
 
-      <div class="max-w-5xl mx-auto px-4 lg:px-6 py-3 flex items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FF6600] flex items-center justify-center shrink-0 shadow-sm">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+      <div class="max-w-5xl mx-auto px-4 lg:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+        <!-- Interactive EzOwn Flash Display Lockup -->
+        <button
+          id="brand-home-btn"
+          type="button"
+          title="EzOwn Flash — Tap to reset view & scroll to top"
+          class="brand-interactive group flex items-center gap-2.5 sm:gap-3 min-w-0 text-left focus:outline-none active:scale-[0.98] transition"
+        >
+          <div id="brand-bolt-box" class="brand-bolt w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#FF6600] group-hover:bg-[#FF751A] flex items-center justify-center shrink-0 shadow-md shadow-orange-900/25 ring-2 ring-white/20 transition duration-200">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13 2L3 14h7.5L9.5 22 21 10h-7.5L13 2z" />
             </svg>
           </div>
+
           <div class="min-w-0">
-            <div class="flex items-baseline gap-2 flex-wrap">
-              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">EzOwn Flash</h1>
-              <span class="hidden sm:inline-block text-xs font-bold text-orange-200">— Instant Pitch. Faster Close.</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-none flex items-center gap-1.5">
+                <span class="text-white">EzOwn</span>
+                <span class="bg-[#FF6600] text-white text-xl sm:text-2xl font-black px-2 py-0.5 rounded-lg shadow-xs tracking-tight leading-none group-hover:bg-[#FF751A] transition">Flash</span>
+              </h1>
             </div>
-            <div class="sm:hidden text-[11px] font-bold text-orange-200 leading-tight truncate">
-              Instant Pitch. Faster Close.
+            <div class="text-[11px] sm:text-xs font-bold text-orange-200 leading-tight truncate mt-1">
+              Instant Pitch. Faster Close. <span class="hidden sm:inline text-blue-100/85 font-semibold">• EzOwn Pocket Guide • URSELPJ</span>
             </div>
-            <div class="text-[10px] sm:text-xs font-semibold tracking-wide text-blue-100/90 leading-tight truncate mt-0.5">
+            <div class="sm:hidden text-[10px] font-semibold tracking-wide text-blue-100/90 leading-tight truncate mt-0.5">
               EzOwn Pocket Guide • URSELPJ
             </div>
           </div>
-        </div>
+        </button>
 
-        <!-- Discreet 1 Unit / Day Consultant Goal Pill -->
-        <div class="shrink-0 bg-[#003FCC]/80 border border-white/15 rounded-xl px-2 py-1.5 flex items-center gap-1.5" title="Daily Consultant Goal: 1 Unit per Day">
-          <button
-            id="btn-minus"
-            type="button"
-            aria-label="Decrease today's closed units"
-            class="w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white font-bold text-sm transition disabled:opacity-35"
-          >
-            −
-          </button>
-          <div class="text-center px-0.5 leading-none">
-            <div class="text-[9px] font-bold uppercase tracking-wider text-blue-200">1/Day</div>
-            <div id="daily-goal-readout" class="text-xs font-black tabular-nums text-white mt-0.5">0/1</div>
-          </div>
-          <button
-            id="btn-plus"
-            type="button"
-            aria-label="Log 1 closed unit today"
-            class="w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-[#FF6600] hover:bg-[#E55A00] active:scale-95 flex items-center justify-center text-white font-extrabold text-sm shadow-xs transition"
-          >
-            +
-          </button>
+        <!-- Official Unifi | TM 80 Corporate Logo Badge -->
+        <div class="shrink-0 bg-white rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-sm ring-1 ring-black/5 flex items-center justify-center">
+          <img
+            src="data:image/webp;base64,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"
+            alt="Unifi | TM 80 Merentasi Generasi"
+            class="h-8 sm:h-11 w-auto object-contain select-none"
+          />
         </div>
       </div>
     </header>
@@ -1380,9 +1386,6 @@
     // =========================================================================
     // STATE
     // =========================================================================
-    const DAILY_TARGET = 1;
-    const STORAGE_KEY = 'urselpj_ezown_closed_daily_v2';
-
     const FREE_CATEGORIES = [
       { id: 'all',       label: 'All Free Phones (8)' },
       { id: 'rm69-free', label: '⚡ RM69 Promo (6)' },
@@ -1391,7 +1394,6 @@
 
     const state = {
       mode: 'ezown', // 'ezown' | 'free'
-      closedUnits: loadClosedUnits(),
       term: 36,
       planId: 'P99',
       modelId: 'honor-x9e-pro',
@@ -1403,21 +1405,6 @@
       upfrontTier: 'zero',
       upfrontDrawerOpen: false
     };
-
-    function loadClosedUnits() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved !== null) {
-          const parsed = parseInt(saved, 10);
-          if (!Number.isNaN(parsed) && parsed >= 0) return parsed;
-        }
-      } catch (e) {}
-      return 0;
-    }
-
-    function saveClosedUnits(val) {
-      try { localStorage.setItem(STORAGE_KEY, String(val)); } catch (e) {}
-    }
 
     function formatRM(num) {
       return 'RM' + num.toLocaleString('en-MY');
@@ -1433,9 +1420,8 @@
       modelStepLabel: document.getElementById('model-step-label'),
       quoteRmPrefix: document.getElementById('quote-rm-prefix'),
       quoteMthSuffix: document.getElementById('quote-mth-suffix'),
-      dailyGoalReadout: document.getElementById('daily-goal-readout'),
-      btnMinus: document.getElementById('btn-minus'),
-      btnPlus: document.getElementById('btn-plus'),
+      brandHomeBtn: document.getElementById('brand-home-btn'),
+      brandBoltBox: document.getElementById('brand-bolt-box'),
       termBtns: document.querySelectorAll('.term-btn'),
       planSelector: document.getElementById('plan-selector'),
       categoryTabs: document.getElementById('category-tabs'),
@@ -1534,17 +1520,6 @@
       els.contractTermBlock.classList.toggle('hidden', !isEzown);
       els.planStepLabel.textContent = isEzown ? '2. UNI5G Postpaid Plan' : '1. UNI5G Postpaid Plan (RM0 Bundle)';
       els.modelStepLabel.textContent = isEzown ? '3. Select EzOwn Instalment Model' : '2. Select Free Phone (RM0) Model';
-    }
-
-    function renderCounter() {
-      const met = state.closedUnits >= DAILY_TARGET;
-      els.btnMinus.disabled = state.closedUnits <= 0;
-      els.dailyGoalReadout.textContent = met
-        ? `${state.closedUnits}/${DAILY_TARGET} ✓`
-        : `${state.closedUnits}/${DAILY_TARGET}`;
-      els.dailyGoalReadout.className = met
-        ? 'text-xs font-black tabular-nums text-emerald-300 mt-0.5'
-        : 'text-xs font-black tabular-nums text-white mt-0.5';
     }
 
     function renderTermToggle() {
@@ -2201,21 +2176,17 @@
     // =========================================================================
     // EVENT LISTENERS
     // =========================================================================
-    els.btnPlus.addEventListener('click', () => {
-      state.closedUnits += 1;
-      saveClosedUnits(state.closedUnits);
-      renderCounter();
-      if (state.closedUnits === DAILY_TARGET) {
-        showToast('🎉 Daily Target Achieved! (1/1 Unit Today)');
-      }
-    });
-
-    els.btnMinus.addEventListener('click', () => {
-      if (state.closedUnits > 0) {
-        state.closedUnits -= 1;
-        saveClosedUnits(state.closedUnits);
-        renderCounter();
-      }
+    els.brandHomeBtn.addEventListener('click', () => {
+      els.brandBoltBox.classList.remove('bolt-zap');
+      void els.brandBoltBox.offsetWidth;
+      els.brandBoltBox.classList.add('bolt-zap');
+      state.category = 'all';
+      state.search = '';
+      els.modelSearch.value = '';
+      renderCategoryTabs();
+      renderModels();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('⚡ EzOwn Flash — Instant Pitch. Faster Close.');
     });
 
     els.termBtns.forEach(btn => {
@@ -2311,7 +2282,6 @@
     // INIT
     // =========================================================================
     renderModeTabs();
-    renderCounter();
     renderTermToggle();
     renderPlans();
     renderCategoryTabs();
