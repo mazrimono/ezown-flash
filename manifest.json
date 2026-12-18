@@ -1,0 +1,17 @@
+{
+  "name": "EzOwn Flash — EzOwn Pocket Guide",
+  "short_name": "EzOwn Flash",
+  "description": "Instant Pitch. Faster Close. | EzOwn Pocket Guide • URSELPJ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0055FF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

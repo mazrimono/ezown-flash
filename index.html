@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>EzOwn Flash — Instant Pitch. Faster Close. | EzOwn Pocket Guide • URSELPJ</title>
-  <meta name="description" content="Mobile-first sales closing quote calculator for all 21 Unifi EzOwn smartphone models for Unifi Retail Selangor & PJ (URSELPJ) consultants." />
+  <meta name="description" content="Mobile-first & desktop sales closing quote calculator for all 21 Unifi EzOwn smartphone models for Unifi Retail Selangor & PJ (URSELPJ) consultants." />
+  <meta name="theme-color" content="#0055FF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EzOwn Flash" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230055FF'/%3E%3Crect x='10' y='10' width='44' height='44' rx='11' fill='%23FF6600'/%3E%3Cpath d='M35 16L19 35h12l-2 13 16-19H33l2-13z' fill='white'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -20,12 +27,20 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: #F8FAFC;
       color: #0F172A;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       margin: 0;
       padding: 0;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
     }
 
     .tabular-nums {
@@ -81,7 +96,7 @@
     }
 
     .model-scroll::-webkit-scrollbar {
-      width: 5px;
+      width: 6px;
     }
     .model-scroll::-webkit-scrollbar-track {
       background: transparent;
@@ -101,26 +116,29 @@
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased">
 
-  <!-- Mobile-First App Shell -->
-  <div class="max-w-md mx-auto min-h-screen bg-[#F8FAFC] pb-12 shadow-sm sm:border-x sm:border-slate-200/80">
+  <!-- Responsive Web & Mobile App Shell -->
+  <div class="min-h-screen bg-[#F8FAFC] pb-24 lg:pb-12">
 
     <!-- 1. CLEAN CUSTOMER-FACING HEADER + DISCREET 1 UNIT/DAY TRACKER -->
     <header class="sticky top-0 z-30 bg-[#0055FF] text-white shadow-md">
       <div class="h-1 w-full bg-[#FF6600]"></div>
 
-      <div class="px-4 py-3 flex items-center justify-between gap-2.5">
+      <div class="max-w-5xl mx-auto px-4 lg:px-6 py-3 flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-[#FF6600] flex items-center justify-center shrink-0 shadow-sm">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FF6600] flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="text-base font-extrabold tracking-tight leading-tight truncate">EzOwn Flash</h1>
-            <div class="text-[11px] font-bold text-orange-200 leading-tight truncate">
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">EzOwn Flash</h1>
+              <span class="hidden sm:inline-block text-xs font-bold text-orange-200">— Instant Pitch. Faster Close.</span>
+            </div>
+            <div class="sm:hidden text-[11px] font-bold text-orange-200 leading-tight truncate">
               Instant Pitch. Faster Close.
             </div>
-            <div class="text-[10px] font-semibold tracking-wide text-blue-100/90 leading-tight truncate mt-0.5">
+            <div class="text-[10px] sm:text-xs font-semibold tracking-wide text-blue-100/90 leading-tight truncate mt-0.5">
               EzOwn Pocket Guide • URSELPJ
             </div>
           </div>
@@ -132,7 +150,7 @@
             id="btn-minus"
             type="button"
             aria-label="Decrease today's closed units"
-            class="w-6 h-6 rounded-md bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white font-bold text-sm transition disabled:opacity-35"
+            class="w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white font-bold text-sm transition disabled:opacity-35"
           >
             −
           </button>
@@ -144,7 +162,7 @@
             id="btn-plus"
             type="button"
             aria-label="Log 1 closed unit today"
-            class="w-6 h-6 rounded-md bg-[#FF6600] hover:bg-[#E55A00] active:scale-95 flex items-center justify-center text-white font-extrabold text-sm shadow-xs transition"
+            class="w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-[#FF6600] hover:bg-[#E55A00] active:scale-95 flex items-center justify-center text-white font-extrabold text-sm shadow-xs transition"
           >
             +
           </button>
@@ -152,81 +170,90 @@
       </div>
     </header>
 
-    <main class="px-4 pt-4 space-y-4">
+    <main class="max-w-5xl mx-auto px-4 lg:px-6 pt-4 lg:pt-6">
+      <!-- Responsive 2-Column Workspace on Desktop/Tablet, 1-Column on Mobile -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
 
-      <!-- 2. INTERACTIVE PLAN & CONTRACT SELECTOR -->
-      <section aria-label="Plan and Contract Selector" class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-3">
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Contract Term</span>
-            <span class="text-xs font-semibold text-[#0055FF]">36m = Lowest Monthly</span>
-          </div>
-          <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl" role="tablist" aria-label="Contract Term">
-            <button
-              id="term-36"
-              type="button"
-              data-term="36"
-              role="tab"
-              aria-selected="true"
-              class="term-btn py-2 px-3 rounded-lg text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm"
-            >
-              <span>36 Months</span>
-            </button>
-            <button
-              id="term-24"
-              type="button"
-              data-term="24"
-              role="tab"
-              aria-selected="false"
-              class="term-btn py-2 px-3 rounded-lg text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900"
-            >
-              <span>24 Months</span>
-            </button>
-          </div>
+        <!-- LEFT COLUMN: PLAN, CONTRACT & ALL 21 MODELS -->
+        <div class="lg:col-span-6 space-y-4">
+
+          <!-- 2. INTERACTIVE PLAN & CONTRACT SELECTOR -->
+          <section aria-label="Plan and Contract Selector" class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm space-y-3">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Contract Term</span>
+                <span class="text-xs font-semibold text-[#0055FF]">36m = Lowest Monthly</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl" role="tablist" aria-label="Contract Term">
+                <button
+                  id="term-36"
+                  type="button"
+                  data-term="36"
+                  role="tab"
+                  aria-selected="true"
+                  class="term-btn py-2.5 px-3 rounded-lg text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm"
+                >
+                  <span>36 Months</span>
+                </button>
+                <button
+                  id="term-24"
+                  type="button"
+                  data-term="24"
+                  role="tab"
+                  aria-selected="false"
+                  class="term-btn py-2.5 px-3 rounded-lg text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900"
+                >
+                  <span>24 Months</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2. UNI5G Postpaid Plan</span>
+              </div>
+              <div id="plan-selector" class="grid grid-cols-2 gap-2"></div>
+            </div>
+          </section>
+
+          <!-- 3. ALL 21 EZOWN PHONE MODELS SELECTOR -->
+          <section aria-label="All EzOwn Models Selector" class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Select EzOwn Model</h2>
+              <span id="model-count-badge" class="text-xs font-bold text-[#0055FF] tabular-nums">21 models</span>
+            </div>
+
+            <!-- Quick Search -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="model-search"
+                type="search"
+                placeholder="Search brand or model (e.g. HONOR, S26, vivo, Fold)..."
+                class="w-full pl-9 pr-3 py-2.5 text-sm sm:text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055FF]/30 focus:border-[#0055FF]"
+              />
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Scrollable Compact Model List -->
+            <div id="model-list" class="model-scroll max-h-[290px] lg:max-h-[520px] overflow-y-auto space-y-1.5 pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </section>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">2. UNI5G Postpaid Plan</span>
-          </div>
-          <div id="plan-selector" class="grid grid-cols-2 gap-2"></div>
-        </div>
-      </section>
+        <!-- RIGHT COLUMN (STICKY ON WEB): INSTANT QUOTE CARD + CLOSING SCRIPT -->
+        <div class="lg:col-span-6 space-y-4 lg:sticky lg:top-[84px]">
 
-      <!-- 3. ALL 21 EZOWN PHONE MODELS SELECTOR -->
-      <section aria-label="All EzOwn Models Selector" class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Select EzOwn Model</h2>
-          <span id="model-count-badge" class="text-xs font-bold text-[#0055FF] tabular-nums">21 models</span>
-        </div>
-
-        <!-- Quick Search -->
-        <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            id="model-search"
-            type="search"
-            placeholder="Search brand or model (e.g. HONOR, S26, vivo, Fold)..."
-            class="w-full pl-9 pr-3 py-2 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055FF]/30 focus:border-[#0055FF]"
-          />
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Scrollable Compact Model List -->
-        <div id="model-list" class="model-scroll max-h-[268px] overflow-y-auto space-y-1.5 pr-1">
-          <!-- Populated by JS -->
-        </div>
-      </section>
-
-      <!-- 4. INSTANT QUOTE RESULT CARD -->
-      <section id="quote-card" aria-label="Instant Quote Result" class="bg-white rounded-2xl border-2 border-[#0055FF]/20 shadow-md overflow-hidden">
+          <!-- 4. INSTANT QUOTE RESULT CARD -->
+          <section id="quote-card" aria-label="Instant Quote Result" class="bg-white rounded-2xl border-2 border-[#0055FF]/20 shadow-md overflow-hidden scroll-mt-24">
         <div class="bg-[#0055FF]/5 px-4 py-3.5 border-b border-slate-100 flex items-center gap-3.5">
           <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200/90 p-1.5 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
             <img
@@ -382,23 +409,58 @@
         </div>
       </section>
 
-      <!-- 6. QUICK FREEBIES HIGHLIGHTS SUMMARY -->
-      <section aria-label="Models with Freebies" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
-        <div class="flex items-center justify-between mb-2.5">
+        </div>
+      </div>
+
+      <!-- 6. QUICK FREEBIES HIGHLIGHTS SUMMARY (RESPONSIVE GRID ON WEB) -->
+      <section aria-label="Models with Freebies" class="mt-4 lg:mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+        <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
             🎁 All 5 Device Fiesta Freebie Deals
           </h2>
           <span class="text-[11px] font-semibold text-[#FF6600]">Tap to quote</span>
         </div>
-        <div id="freebie-shortcuts" class="divide-y divide-slate-100"></div>
+        <div id="freebie-shortcuts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </section>
 
-      <footer class="text-center pt-1 pb-2">
+      <footer class="text-center pt-4 pb-2">
         <p class="text-[11px] font-medium text-slate-400">
-          Unifi Mobile Device Fiesta • URSELPJ (21 EzOwn Models)
+          EzOwn Flash • EzOwn Pocket Guide • URSELPJ (21 EzOwn Models)
         </p>
       </footer>
     </main>
+  </div>
+
+  <!-- Mobile App Sticky Quick-Quote Dock (auto-hides when Quote Card is on screen) -->
+  <div
+    id="mobile-quote-dock"
+    class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_24px_rgba(15,23,42,0.08)] px-3 pt-2.5 safe-bottom transition-transform duration-200 translate-y-full"
+  >
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2.5">
+      <button id="dock-jump-quote" type="button" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 shrink-0 flex items-center justify-center overflow-hidden">
+          <img id="dock-model-img" src="" alt="" class="w-full h-full object-contain" />
+        </div>
+        <div class="min-w-0">
+          <div id="dock-model-name" class="text-xs font-extrabold text-slate-900 truncate">HONOR X9e Pro</div>
+          <div class="flex items-baseline gap-1">
+            <span id="dock-model-price" class="text-sm font-black text-[#0055FF] tabular-nums">RM56/mth</span>
+            <span class="text-[10px] font-semibold text-slate-500">• Tap for details</span>
+          </div>
+        </div>
+      </button>
+
+      <button
+        id="dock-copy-whatsapp"
+        type="button"
+        class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] active:scale-95 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5"
+      >
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>WhatsApp</span>
+      </button>
+    </div>
   </div>
 
   <!-- Floating Copy Toast -->
@@ -949,6 +1011,12 @@
       modelList: document.getElementById('model-list'),
       quoteCard: document.getElementById('quote-card'),
       quoteModelImg: document.getElementById('quote-model-img'),
+      mobileQuoteDock: document.getElementById('mobile-quote-dock'),
+      dockJumpQuote: document.getElementById('dock-jump-quote'),
+      dockCopyWhatsApp: document.getElementById('dock-copy-whatsapp'),
+      dockModelImg: document.getElementById('dock-model-img'),
+      dockModelName: document.getElementById('dock-model-name'),
+      dockModelPrice: document.getElementById('dock-model-price'),
       quoteTierPill: document.getElementById('quote-tier-pill'),
       quoteModelBadge: document.getElementById('quote-model-badge'),
       quoteRateStatus: document.getElementById('quote-rate-status'),
@@ -1245,6 +1313,12 @@
 
       const planLabelShort = plan.fullName.replace('UNI5G Postpaid ', 'UNI5G ');
       els.closingScriptText.textContent = model.getScript(displayMonthly, planLabelShort, state.term);
+
+      // Sync Mobile Quick-Quote Dock
+      els.dockModelImg.src = MODEL_IMAGES[model.id] || '';
+      els.dockModelImg.alt = model.name;
+      els.dockModelName.textContent = model.name;
+      els.dockModelPrice.textContent = hasExact ? `RM${displayMonthly}/mth` : `from RM${displayMonthly}/mth`;
     }
 
     function renderFreebieShortcuts() {
@@ -1253,17 +1327,17 @@
         <button
           type="button"
           data-jump-model="${m.id}"
-          class="freebie-jump w-full py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2.5 text-left hover:bg-slate-50 rounded-lg px-1 -mx-1 transition"
+          class="freebie-jump w-full p-2.5 flex items-center justify-between gap-2.5 text-left bg-slate-50/70 hover:bg-[#EEF4FF]/60 border border-slate-200 hover:border-[#0055FF]/40 rounded-xl transition active:scale-[0.99]"
         >
           <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 p-1 shrink-0 flex items-center justify-center overflow-hidden">
             <img src="${MODEL_IMAGES[m.id] || ''}" alt="${m.name}" loading="lazy" class="w-full h-full object-contain" />
           </div>
           <div class="min-w-0 flex-1">
             <div class="text-sm font-bold text-slate-900 truncate">${m.name}</div>
-            <div class="text-xs font-semibold text-[#FF6600]">${m.freebies.shortTag} (${formatRM(m.freebies.totalValue)})</div>
+            <div class="text-xs font-semibold text-[#FF6600] truncate">${m.freebies.shortTag} (${formatRM(m.freebies.totalValue)})</div>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-[11px] text-slate-500 font-medium">from</div>
+            <div class="text-[10px] text-slate-500 font-medium">from</div>
             <div class="text-sm font-extrabold text-[#0055FF] tabular-nums">RM${m.fromMonthly}/m</div>
           </div>
         </button>
@@ -1420,6 +1494,26 @@
       const ok = await copyText(els.closingScriptText.textContent);
       if (ok) showToast('Closing script (BM) copied!');
     });
+
+    els.dockJumpQuote.addEventListener('click', () => {
+      els.quoteCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    els.dockCopyWhatsApp.addEventListener('click', () => {
+      els.btnCopyWhatsApp.click();
+    });
+
+    // Show mobile quick-quote dock only when Quote Card is scrolled out of view
+    if ('IntersectionObserver' in window) {
+      const dockObserver = new IntersectionObserver(
+        (entries) => {
+          const isVisible = entries[0].isIntersecting;
+          els.mobileQuoteDock.classList.toggle('translate-y-full', isVisible);
+        },
+        { threshold: 0.15 }
+      );
+      dockObserver.observe(els.quoteCard);
+    }
 
     // =========================================================================
     // INIT
