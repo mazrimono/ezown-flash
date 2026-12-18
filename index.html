@@ -344,6 +344,18 @@
             </div>
           </div>
 
+          <!-- Official KFC Menu Benefits & Advance Payment Credit-Back Note -->
+          <div class="rounded-xl bg-slate-50/90 border border-slate-200/80 px-3 py-2 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-bold text-slate-700">
+              <span>📶 5G+4G Unlimited Data</span>
+              <span>📺 Free 70+ Unifi TV 2.0 Channels</span>
+              <span>🏆 Award-Winning Network</span>
+            </div>
+            <p class="text-[10px] text-slate-500 text-center leading-snug">
+              *RM30/mth lifetime rebate applies to monthly plan fee only. Advance payment (subject to eligibility) is credited back to monthly bill over the contract period.
+            </p>
+          </div>
+
           <!-- Lineup-Only Info Box (For the 16 models without uploaded 24m/36m advance table) -->
           <div id="advance-payment-lineup" class="hidden rounded-xl p-3 bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-1">
             <div class="flex items-center justify-between gap-2">
@@ -1265,8 +1277,31 @@
       };
     }
 
+    const KFC_MENU_IDS = new Set([
+      'honor-x9e-pro',
+      'vivo-v80-5g',
+      'honor-magic9-pro-max',
+      'honor-600-pro-5g',
+      'samsung-flip8',
+      'samsung-z-fold8',
+      'samsung-galaxy-z-fold8-ultra',
+      'oppo-find-x10-pro-max',
+      'samsung-s26',
+      'samsung-s26-ultra',
+      'vivo-x500-pro-max',
+      'redmagic-12-pro'
+    ]);
+
+    const FREE_GIFT_EXTRA_IDS = new Set([
+      'honor-600-pro-5g',
+      'samsung-flip8',
+      'samsung-z-fold8',
+      'samsung-galaxy-z-fold8-ultra'
+    ]);
+
     const CATEGORIES = [
       { id: 'all',      label: 'All (23)' },
+      { id: 'kfc-menu', label: '⭐ KFC Menu (12)' },
       { id: 'rm69',     label: '⚡ RM69 Promo (16)' },
       { id: 'high-end', label: 'High-End (8)' },
       { id: 'premium',  label: 'Premium >RM4K (15)' },
@@ -1397,6 +1432,7 @@
         });
       }
       return MODELS.filter(m => {
+        if (state.category === 'kfc-menu' && !KFC_MENU_IDS.has(m.id)) return false;
         if (state.category === 'rm69' && !isRm69Entitled(m.id)) return false;
         if (state.category === 'high-end' && m.tier !== 'high-end') return false;
         if (state.category === 'premium' && m.tier !== 'premium') return false;
@@ -1662,7 +1698,9 @@
 
         const freebiePill = model.freebies
           ? `<span class="text-[10px] font-bold text-[#C2410C] bg-orange-100 px-1.5 py-0.5 rounded">🎁 ${model.freebies.shortTag}</span>`
-          : '';
+          : FREE_GIFT_EXTRA_IDS.has(model.id)
+            ? `<span class="text-[10px] font-bold text-[#C2410C] bg-orange-100 px-1.5 py-0.5 rounded">🎁 Free Gift*</span>`
+            : '';
 
         const imgSrc = MODEL_IMAGES[model.id] || '';
 
