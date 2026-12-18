@@ -846,9 +846,22 @@
         badge: null,
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"OPPO Reno16 5G (RRP RM2,999) yang popular untuk potret & rekaan nipis ini bermula dari RM${m}/bulan sahaja di bawah Unifi EzOwn — nak saya semak kelayakan untuk tuan/puan terus?"`
+        pricing: {
+          36: {
+            P99:  { monthly: 75, low: 684, full: 1368 },
+            F129: { monthly: 73, low: 684, full: 1332 },
+            F159: { monthly: 70, low: 648, full: 1260 },
+            F189: { monthly: 66, low: 612, full: 1188 }
+          },
+          24: {
+            P99:  { monthly: 110, low: 672, full: 1320 },
+            F129: { monthly: 109, low: 672, full: 1320 },
+            F159: { monthly: 106, low: 648, full: 1272 },
+            F189: { monthly: 102, low: 624, full: 1224 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"OPPO Reno16 5G (RRP RM2,999) yang popular untuk potret & rekaan nipis ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — 0% faedah tanpa kad kredit, nak saya semak kelayakan IC tuan/puan terus?"`
       },
 
       // ---------------- PREMIUM (> RM4K) (14 MODELS) ----------------
