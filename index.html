@@ -1327,7 +1327,6 @@
 
     const CATEGORIES = [
       { id: 'all',      label: 'All (23)' },
-      { id: 'kfc-menu', label: '⭐ KFC Menu (12)' },
       { id: 'rm69',     label: '⚡ RM69 Promo (16)' },
       { id: 'high-end', label: 'High-End (8)' },
       { id: 'premium',  label: 'Premium >RM4K (15)' },
@@ -1458,7 +1457,6 @@
         });
       }
       return MODELS.filter(m => {
-        if (state.category === 'kfc-menu' && !KFC_MENU_IDS.has(m.id)) return false;
         if (state.category === 'rm69' && !isRm69Entitled(m.id)) return false;
         if (state.category === 'high-end' && m.tier !== 'high-end') return false;
         if (state.category === 'premium' && m.tier !== 'premium') return false;
