@@ -135,7 +135,7 @@
     <header class="sticky top-0 z-30 bg-gradient-to-r from-[#0044CC] via-[#0055FF] to-[#0047DB] text-white shadow-md">
       <div class="h-1.5 w-full bg-[#FF6600]"></div>
 
-      <div class="max-w-5xl mx-auto px-4 lg:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+      <div class="max-w-6xl mx-auto px-4 lg:px-6 py-2.5 flex items-center justify-between gap-3">
         <!-- Interactive EzOwn Flash Display Lockup -->
         <button
           id="brand-home-btn"
@@ -176,22 +176,21 @@
       </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 lg:px-6 pt-4 lg:pt-6">
-      <!-- Responsive 2-Column Workspace on Desktop/Tablet, 1-Column on Mobile -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+    <main class="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 pt-3 lg:pt-4 space-y-3 lg:space-y-4">
 
-        <!-- LEFT COLUMN: PLAN, CONTRACT & ALL 21 MODELS -->
-        <div class="lg:col-span-6 space-y-4">
-
-          <!-- 0. MODE SWITCHER: EZOWN INSTALMENT vs RM0 FREE PHONE -->
-          <div class="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-sm grid grid-cols-2 gap-1.5" role="tablist" aria-label="Offer Type">
+      <!-- COMPACT UNIFIED TOP CONTROL BAR (MODE + CONTRACT TERM + PLAN IN ONE SLIM STRIP) -->
+      <section aria-label="Offer Mode, Contract Term and Plan Selector" class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200 shadow-sm space-y-2.5">
+        <!-- Row 1: Mode Switcher + Compact Contract Term Pill Side-by-Side -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <!-- Offer Mode Switcher -->
+          <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 bg-slate-100 rounded-xl" role="tablist" aria-label="Offer Type">
             <button
               id="mode-ezown"
               type="button"
               data-mode="ezown"
               role="tab"
               aria-selected="true"
-              class="mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm"
+              class="mode-btn py-1.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm"
             >
               <span>📱 EzOwn Instalment</span>
               <span class="text-[10px] font-black bg-white/20 px-1.5 py-0.5 rounded-full">23</span>
@@ -202,56 +201,58 @@
               data-mode="free"
               role="tab"
               aria-selected="false"
-              class="mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100"
+              class="mode-btn py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-200/70"
             >
               <span>🎁 RM0 Free Phone</span>
               <span class="text-[10px] font-black bg-orange-100 text-[#C2410C] px-1.5 py-0.5 rounded-full">8</span>
             </button>
           </div>
 
-          <!-- 2. INTERACTIVE PLAN & CONTRACT SELECTOR -->
-          <section aria-label="Plan and Contract Selector" class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm space-y-3">
-            <div id="contract-term-block">
-              <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Contract Term</span>
-                <span class="text-xs font-semibold text-[#0055FF]">36m = Lowest Monthly</span>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl" role="tablist" aria-label="Contract Term">
-                <button
-                  id="term-36"
-                  type="button"
-                  data-term="36"
-                  role="tab"
-                  aria-selected="true"
-                  class="term-btn py-2.5 px-3 rounded-lg text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm"
-                >
-                  <span>36 Months</span>
-                </button>
-                <button
-                  id="term-24"
-                  type="button"
-                  data-term="24"
-                  role="tab"
-                  aria-selected="false"
-                  class="term-btn py-2.5 px-3 rounded-lg text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900"
-                >
-                  <span>24 Months</span>
-                </button>
-              </div>
+          <!-- Compact Inline Contract Term Toggle -->
+          <div id="contract-term-block" class="flex items-center justify-between sm:justify-end gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0">Contract:</span>
+            <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 bg-slate-100 rounded-xl flex-1 sm:flex-none" role="tablist" aria-label="Contract Term">
+              <button
+                id="term-36"
+                type="button"
+                data-term="36"
+                role="tab"
+                aria-selected="true"
+                class="term-btn py-1.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-[#0055FF] text-white shadow-sm"
+              >
+                <span>36 Months</span>
+              </button>
+              <button
+                id="term-24"
+                type="button"
+                data-term="24"
+                role="tab"
+                aria-selected="false"
+                class="term-btn py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-slate-600 hover:text-slate-900"
+              >
+                <span>24 Months</span>
+              </button>
             </div>
+          </div>
+        </div>
 
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <span id="plan-step-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">2. UNI5G Postpaid Plan</span>
-              </div>
-              <div id="plan-selector" class="grid grid-cols-2 gap-2"></div>
-            </div>
-          </section>
+        <!-- Row 2: Slim Horizontal Plan Strip (4-col on desktop, 2x2 on mobile) -->
+        <div class="pt-0.5">
+          <div class="flex items-center justify-between mb-1.5 sm:hidden">
+            <span id="plan-step-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">UNI5G Postpaid Plan</span>
+          </div>
+          <div id="plan-selector" class="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2"></div>
+        </div>
+      </section>
 
-          <!-- 3. ALL 21 EZOWN PHONE MODELS SELECTOR -->
-          <section aria-label="All EzOwn Models Selector" class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm space-y-2.5">
+      <!-- SIDE-BY-SIDE 2-COLUMN WORKSPACE (VISIBLE IMMEDIATELY ABOVE THE FOLD) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+
+        <!-- LEFT COLUMN: MODEL SELECTOR (STARTS RIGHT AT TOP!) -->
+        <div class="lg:col-span-6">
+          <section aria-label="All EzOwn Models Selector" class="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between">
-              <h2 id="model-step-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">3. Select EzOwn Model</h2>
+              <h2 id="model-step-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">Select EzOwn Instalment Model</h2>
               <span id="model-count-badge" class="text-xs font-bold text-[#0055FF] tabular-nums">23 models</span>
             </div>
 
@@ -265,7 +266,7 @@
                 id="model-search"
                 type="search"
                 placeholder="Search brand or model (e.g. HONOR, S26, vivo, Fold)..."
-                class="w-full pl-9 pr-3 py-2.5 text-sm sm:text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055FF]/30 focus:border-[#0055FF]"
+                class="w-full pl-9 pr-3 py-2 text-sm sm:text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0055FF]/30 focus:border-[#0055FF]"
               />
             </div>
 
@@ -274,20 +275,20 @@
               <!-- Populated by JS -->
             </div>
 
-            <!-- Scrollable Compact Model List -->
-            <div id="model-list" class="model-scroll max-h-[290px] lg:max-h-[520px] overflow-y-auto space-y-1.5 pr-1">
+            <!-- Scrollable Compact Model List (Fits cleanly beside Quote Card) -->
+            <div id="model-list" class="model-scroll max-h-[300px] lg:max-h-[470px] overflow-y-auto space-y-1.5 pr-1">
               <!-- Populated by JS -->
             </div>
           </section>
         </div>
 
         <!-- RIGHT COLUMN (STICKY ON WEB): INSTANT QUOTE CARD + CLOSING SCRIPT -->
-        <div class="lg:col-span-6 space-y-4 lg:sticky lg:top-[84px]">
+        <div class="lg:col-span-6 space-y-3 lg:sticky lg:top-[76px]">
 
           <!-- 4. INSTANT QUOTE RESULT CARD -->
           <section id="quote-card" aria-label="Instant Quote Result" class="bg-white rounded-2xl border-2 border-[#0055FF]/20 shadow-md overflow-hidden scroll-mt-24">
-        <div class="bg-[#0055FF]/5 px-4 py-3.5 border-b border-slate-100 flex items-center gap-3.5">
-          <div class="w-24 h-24 rounded-2xl bg-white border border-slate-200/90 p-1.5 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
+        <div class="bg-[#0055FF]/5 px-3.5 py-3 border-b border-slate-100 flex items-center gap-3">
+          <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200/90 p-1.5 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
             <img
               id="quote-model-img"
               src=""
@@ -310,7 +311,7 @@
           </div>
         </div>
 
-        <div class="p-4 space-y-4">
+        <div class="p-3.5 space-y-3">
           <!-- Extra-Large Monthly Device Instalment -->
           <div class="text-center py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200/80">
             <div id="quote-monthly-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -1514,12 +1515,13 @@
         const active = btn.dataset.mode === state.mode;
         btn.setAttribute('aria-selected', String(active));
         btn.className = active
-          ? 'mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm'
-          : 'mode-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-100';
+          ? 'mode-btn py-1.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm'
+          : 'mode-btn py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-slate-200/70';
       });
       els.contractTermBlock.classList.toggle('hidden', !isEzown);
-      els.planStepLabel.textContent = isEzown ? '2. UNI5G Postpaid Plan' : '1. UNI5G Postpaid Plan (RM0 Bundle)';
-      els.modelStepLabel.textContent = isEzown ? '3. Select EzOwn Instalment Model' : '2. Select Free Phone (RM0) Model';
+      els.planStepLabel.textContent = isEzown ? 'UNI5G Postpaid Plan' : 'UNI5G Postpaid Plan (RM0 Bundle)';
+      els.modelStepLabel.textContent = isEzown ? 'Select EzOwn Instalment Model' : 'Select Free Phone (RM0) Model';
+      els.planSelector.className = isEzown ? 'grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2' : 'grid grid-cols-2 md:grid-cols-5 gap-1.5 sm:gap-2';
     }
 
     function renderTermToggle() {
@@ -1527,8 +1529,8 @@
         const isSelected = Number(btn.dataset.term) === state.term;
         btn.setAttribute('aria-selected', String(isSelected));
         btn.className = isSelected
-          ? 'term-btn py-2.5 px-3 rounded-lg text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm'
-          : 'term-btn py-2.5 px-3 rounded-lg text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900';
+          ? 'term-btn py-1.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1 bg-[#0055FF] text-white shadow-sm'
+          : 'term-btn py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-slate-600 hover:text-slate-900';
       });
     }
 
@@ -1566,7 +1568,7 @@
               data-plan="${plan.id}"
               ${available ? '' : 'disabled'}
               aria-pressed="${active}"
-              class="plan-btn text-left p-2.5 rounded-xl transition active:scale-[0.98] ${containerClass}"
+              class="plan-btn text-left px-2.5 py-2 rounded-xl transition active:scale-[0.98] ${containerClass}"
             >
               <div class="flex items-center justify-between gap-1">
                 <span class="text-xs font-extrabold leading-tight truncate">${plan.shortLabel}</span>
@@ -1608,7 +1610,7 @@
             type="button"
             data-plan="${plan.id}"
             aria-pressed="${active}"
-            class="plan-btn text-left p-2.5 rounded-xl transition active:scale-[0.98] ${containerClass}"
+            class="plan-btn text-left px-2.5 py-2 rounded-xl transition active:scale-[0.98] ${containerClass}"
           >
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs font-extrabold leading-tight truncate">${plan.shortLabel}</span>
