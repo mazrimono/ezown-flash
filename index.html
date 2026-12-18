@@ -321,26 +321,70 @@
             </div>
           </div>
 
-          <!-- Side-by-Side Advance Payment Comparison Boxes (Exact Rate Card Models) -->
-          <div id="advance-payment-exact" class="grid grid-cols-2 gap-2.5">
-            <div class="rounded-xl p-3 bg-[#EEF4FF] border border-[#0055FF]/20 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-[#0055FF]">
-                Low Advance Payment
+          <!-- Customer-Friendly RM0-First Upfront Highlight -->
+          <div id="upfront-customer-banner" class="rounded-xl p-3 bg-emerald-50/90 border border-emerald-200 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 font-black text-xs">
+                RM0
+              </span>
+              <div class="min-w-0">
+                <div id="upfront-banner-title" class="text-xs font-extrabold text-emerald-900 leading-tight">
+                  RM0 Upfront Available*
+                </div>
+                <div id="upfront-banner-sub" class="text-[11px] font-medium text-emerald-800/85 leading-snug mt-0.5">
+                  For eligible customers based on payment behavior
+                </div>
               </div>
-              <div id="quote-low-adv" class="text-2xl font-black text-slate-900 tabular-nums mt-1">
-                RM504
-              </div>
-              <div class="text-[11px] text-slate-500 font-medium mt-0.5">Lower upfront option</div>
             </div>
+            <button
+              id="btn-toggle-upfront-drawer"
+              type="button"
+              aria-expanded="false"
+              class="shrink-0 text-[11px] font-bold text-slate-600 hover:text-[#0055FF] bg-white border border-slate-200 hover:border-[#0055FF]/40 px-2.5 py-1.5 rounded-lg transition active:scale-95 flex items-center gap-1"
+              title="Consultant view: check Low / Max advance tiers"
+            >
+              <span>Tiers</span>
+              <svg id="upfront-drawer-chevron" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
 
-            <div class="rounded-xl p-3 bg-slate-50 border border-slate-200 text-center">
-              <div class="text-[11px] font-bold uppercase tracking-wide text-slate-600">
-                Max / Full Advance
+          <!-- Discreet Consultant-Only Upfront Tiers Drawer (Collapsed by Default) -->
+          <div id="upfront-drawer" class="accordion-content">
+            <div class="accordion-inner">
+              <div id="advance-payment-exact" class="rounded-xl p-2.5 bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between px-0.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Consultant Upfront Selector (For WhatsApp)</span>
+                  <span class="text-[10px] font-semibold text-[#0055FF]">Tap to choose</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button
+                    type="button"
+                    data-upfront="zero"
+                    class="upfront-tier-btn rounded-lg p-2 text-center border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition active:scale-95"
+                  >
+                    <div class="text-[10px] font-bold uppercase tracking-wide opacity-80">Eligible</div>
+                    <div class="text-sm font-black tabular-nums mt-0.5">RM0</div>
+                  </button>
+                  <button
+                    type="button"
+                    data-upfront="low"
+                    class="upfront-tier-btn rounded-lg p-2 text-center border border-slate-200 bg-white text-slate-800 hover:border-[#0055FF]/40 transition active:scale-95"
+                  >
+                    <div class="text-[10px] font-bold uppercase tracking-wide text-[#0055FF]">Low Adv</div>
+                    <div id="quote-low-adv" class="text-sm font-black tabular-nums mt-0.5">RM504</div>
+                  </button>
+                  <button
+                    type="button"
+                    data-upfront="max"
+                    class="upfront-tier-btn rounded-lg p-2 text-center border border-slate-200 bg-white text-slate-800 hover:border-[#0055FF]/40 transition active:scale-95"
+                  >
+                    <div class="text-[10px] font-bold uppercase tracking-wide text-slate-600">Max Adv</div>
+                    <div id="quote-full-adv" class="text-sm font-black tabular-nums mt-0.5">RM1,008</div>
+                  </button>
+                </div>
               </div>
-              <div id="quote-full-adv" class="text-2xl font-black text-slate-900 tabular-nums mt-1">
-                RM1,008
-              </div>
-              <div class="text-[11px] text-slate-500 font-medium mt-0.5">Standard upfront</div>
             </div>
           </div>
 
@@ -1355,7 +1399,9 @@
       freeModelId: 'honor-500-smart-5g',
       category: 'all',
       search: '',
-      accordionOpen: true
+      accordionOpen: true,
+      upfrontTier: 'zero',
+      upfrontDrawerOpen: false
     };
 
     function loadClosedUnits() {
@@ -1419,6 +1465,13 @@
       advancePaymentExact: document.getElementById('advance-payment-exact'),
       advancePaymentLineup: document.getElementById('advance-payment-lineup'),
       lineupRrpPill: document.getElementById('lineup-rrp-pill'),
+      upfrontBanner: document.getElementById('upfront-customer-banner'),
+      upfrontBannerTitle: document.getElementById('upfront-banner-title'),
+      upfrontBannerSub: document.getElementById('upfront-banner-sub'),
+      btnToggleUpfrontDrawer: document.getElementById('btn-toggle-upfront-drawer'),
+      upfrontDrawer: document.getElementById('upfront-drawer'),
+      upfrontDrawerChevron: document.getElementById('upfront-drawer-chevron'),
+      upfrontTierBtns: document.querySelectorAll('.upfront-tier-btn'),
       quoteLowAdv: document.getElementById('quote-low-adv'),
       quoteFullAdv: document.getElementById('quote-full-adv'),
       quoteFreebiesBox: document.getElementById('quote-freebies-box'),
@@ -1689,6 +1742,7 @@
         document.querySelectorAll('.model-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.freeModelId = btn.dataset.model;
+          state.upfrontTier = 'zero';
             const m = FREE_MODELS.find(x => x.id === state.freeModelId);
             ensureValidFreePlanForModel(m);
             renderPlans();
@@ -1765,11 +1819,72 @@
       document.querySelectorAll('.model-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.modelId = btn.dataset.model;
+          state.upfrontTier = 'zero';
           renderPlans();
           renderModels();
           renderQuote(true);
         });
       });
+    }
+
+    function getCurrentUpfrontValues() {
+      if (state.mode === 'free') {
+        const model = FREE_MODELS.find(m => m.id === state.freeModelId);
+        const offer = model.plans[state.freePlanId];
+        return { hasExact: true, low: offer.low, max: offer.max };
+      }
+      const model = MODELS.find(m => m.id === state.modelId);
+      if (!model.pricing) return { hasExact: false, low: null, max: null };
+      const q = model.pricing[state.term][state.planId];
+      return { hasExact: true, low: q.low, max: q.full };
+    }
+
+    function renderUpfrontUI() {
+      const vals = getCurrentUpfrontValues();
+      // If low is N/A and currently selected, fall back to zero
+      if (state.upfrontTier === 'low' && vals.low === null) {
+        state.upfrontTier = 'zero';
+      }
+      if (!vals.hasExact && state.upfrontTier !== 'zero') {
+        state.upfrontTier = 'zero';
+      }
+
+      els.upfrontTierBtns.forEach(btn => {
+        const tier = btn.dataset.upfront;
+        const isDisabled = (tier === 'low' && vals.low === null) || (tier === 'max' && vals.max === null);
+        btn.disabled = isDisabled;
+        const active = tier === state.upfrontTier && !isDisabled;
+
+        if (isDisabled) {
+          btn.className = 'upfront-tier-btn rounded-lg p-2 text-center border border-slate-200 bg-slate-100 text-slate-400 opacity-50 cursor-not-allowed';
+        } else if (active && tier === 'zero') {
+          btn.className = 'upfront-tier-btn rounded-lg p-2 text-center border-2 border-emerald-600 bg-emerald-50 text-emerald-900 transition active:scale-95';
+        } else if (active) {
+          btn.className = 'upfront-tier-btn rounded-lg p-2 text-center border-2 border-[#0055FF] bg-[#EEF4FF] text-[#0055FF] transition active:scale-95';
+        } else {
+          btn.className = 'upfront-tier-btn rounded-lg p-2 text-center border border-slate-200 bg-white text-slate-800 hover:border-[#0055FF]/40 transition active:scale-95';
+        }
+      });
+
+      if (state.upfrontTier === 'zero') {
+        els.upfrontBanner.className = 'rounded-xl p-3 bg-emerald-50/90 border border-emerald-200 flex items-center justify-between gap-2.5';
+        els.upfrontBannerTitle.textContent = 'RM0 Upfront Available*';
+        els.upfrontBannerTitle.className = 'text-xs font-extrabold text-emerald-900 leading-tight';
+        els.upfrontBannerSub.textContent = 'For eligible customers based on payment behavior';
+        els.upfrontBannerSub.className = 'text-[11px] font-medium text-emerald-800/85 leading-snug mt-0.5';
+      } else if (state.upfrontTier === 'low' && vals.low !== null) {
+        els.upfrontBanner.className = 'rounded-xl p-3 bg-[#EEF4FF] border border-[#0055FF]/30 flex items-center justify-between gap-2.5';
+        els.upfrontBannerTitle.textContent = `Selected: Low Advance ${formatRM(vals.low)}`;
+        els.upfrontBannerTitle.className = 'text-xs font-extrabold text-[#0055FF] leading-tight';
+        els.upfrontBannerSub.textContent = 'Credited back to monthly bill over contract period';
+        els.upfrontBannerSub.className = 'text-[11px] font-medium text-slate-600 leading-snug mt-0.5';
+      } else if (state.upfrontTier === 'max' && vals.max !== null) {
+        els.upfrontBanner.className = 'rounded-xl p-3 bg-slate-100 border border-slate-300 flex items-center justify-between gap-2.5';
+        els.upfrontBannerTitle.textContent = `Selected: Max Advance ${formatRM(vals.max)}`;
+        els.upfrontBannerTitle.className = 'text-xs font-extrabold text-slate-900 leading-tight';
+        els.upfrontBannerSub.textContent = 'Credited back to monthly bill over contract period';
+        els.upfrontBannerSub.className = 'text-[11px] font-medium text-slate-600 leading-snug mt-0.5';
+      }
     }
 
     function renderQuote(animate = false) {
@@ -1821,6 +1936,7 @@
         els.advancePaymentLineup.classList.add('hidden');
         els.quoteLowAdv.textContent = offer.low !== null ? formatRM(offer.low) : 'N/A';
         els.quoteFullAdv.textContent = formatRM(offer.max);
+        renderUpfrontUI();
         els.quoteFreebiesBox.classList.add('hidden');
 
         const sellingText = isFree ? 'PERCUMA (RM0)' : `RM${offer.selling} sahaja`;
@@ -1892,6 +2008,7 @@
         els.advancePaymentLineup.classList.add('hidden');
         els.quoteLowAdv.textContent = formatRM(quote.low);
         els.quoteFullAdv.textContent = formatRM(quote.full);
+        renderUpfrontUI();
       } else {
         displayMonthly = model.fromMonthly;
         els.quoteSubtitle.textContent = `RRP ${formatRM(model.rrp)} • Unifi Mobile Device Fiesta Lineup`;
@@ -1904,6 +2021,9 @@
         els.advancePaymentExact.classList.add('hidden');
         els.advancePaymentLineup.classList.remove('hidden');
         els.lineupRrpPill.textContent = `RRP ${formatRM(model.rrp)}`;
+        els.quoteLowAdv.textContent = 'POS';
+        els.quoteFullAdv.textContent = 'POS';
+        renderUpfrontUI();
       }
 
       if (animate) {
@@ -2020,12 +2140,12 @@
           `📶 *Pelan / Plan:* ${plan.fullName}`,
           `🏷️ *Harga Peranti / Device Price:* *${sellingStr}*`,
           `💳 *Komitmen Bulanan / Monthly Plan:* RM${plan.monthlyFee}/bulan (Unlimited 5G+4G)`,
-          `💵 *Bayaran Pendahuluan / Advance Payment:*`
+          state.upfrontTier === 'low' && offer.low !== null
+            ? `💵 *Bayaran Pendahuluan / Low Advance:* ${formatRM(offer.low)} _(Dikreditkan semula ke bil bulanan / Credited back to monthly bill)_`
+            : state.upfrontTier === 'max'
+              ? `💵 *Bayaran Pendahuluan / Max Advance:* ${formatRM(offer.max)} _(Dikreditkan semula ke bil bulanan / Credited back to monthly bill)_`
+              : `💵 *Bayaran Pendahuluan / Upfront:* *RM0* _(Tertakluk pada kelayakan & rekod pembayaran / Subject to eligibility)_`
         ];
-        if (offer.low !== null) {
-          lines.push(`   • Low Advance: ${formatRM(offer.low)}`);
-        }
-        lines.push(`   • Max Advance: ${formatRM(offer.max)}`);
         lines.push(``);
         lines.push(`Boleh saya bantu lock unit ini untuk tuan/puan hari ini? / Ready to reserve your unit today? 😊`);
         return lines.join('\n');
@@ -2050,9 +2170,13 @@
         lines.push(``);
         lines.push(`💳 *Ansuran Peranti / Monthly Device:* *RM${quote.monthly}/bulan*`);
         lines.push(`🧾 *Anggaran Jumlah Bulanan (Pelan RM${plan.monthlyFee} + Peranti):* RM${combined}/bulan`);
-        lines.push(`💵 *Bayaran Pendahuluan / Advance Payment:*`);
-        lines.push(`   • Low Advance: ${formatRM(quote.low)}`);
-        lines.push(`   • Max/Full Advance: ${formatRM(quote.full)}`);
+        if (state.upfrontTier === 'low') {
+          lines.push(`💵 *Bayaran Pendahuluan / Low Advance:* ${formatRM(quote.low)} _(Dikreditkan semula ke bil bulanan / Credited back to monthly bill)_`);
+        } else if (state.upfrontTier === 'max') {
+          lines.push(`💵 *Bayaran Pendahuluan / Max Advance:* ${formatRM(quote.full)} _(Dikreditkan semula ke bil bulanan / Credited back to monthly bill)_`);
+        } else {
+          lines.push(`💵 *Bayaran Pendahuluan / Upfront:* *RM0* _(Tertakluk pada kelayakan & rekod pembayaran / Subject to eligibility)_`);
+        }
       } else {
         lines.push(`📶 *Pelan Pilihan / Preferred Plan:* ${plan.fullName}`);
         lines.push(`💳 *Ansuran Peranti / Monthly Device:* *Bermula dari / From RM${model.fromMonthly}/bulan*`);
@@ -2106,6 +2230,21 @@
     els.modelSearch.addEventListener('input', (e) => {
       state.search = e.target.value;
       renderModels();
+    });
+
+    els.btnToggleUpfrontDrawer.addEventListener('click', () => {
+      state.upfrontDrawerOpen = !state.upfrontDrawerOpen;
+      els.btnToggleUpfrontDrawer.setAttribute('aria-expanded', String(state.upfrontDrawerOpen));
+      els.upfrontDrawer.classList.toggle('open', state.upfrontDrawerOpen);
+      els.upfrontDrawerChevron.classList.toggle('rotate-180', state.upfrontDrawerOpen);
+    });
+
+    els.upfrontTierBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        state.upfrontTier = btn.dataset.upfront;
+        renderUpfrontUI();
+      });
     });
 
     els.btnCopyWhatsApp.addEventListener('click', async () => {
