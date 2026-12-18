@@ -1031,9 +1031,22 @@
         badge: null,
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"OPPO Find X9 Ultra kamera Ultra (RRP RM6,799) ini boleh dimiliki bermula dari RM${m}/bulan melalui Unifi EzOwn tanpa beban bayaran tunai penuh — jom saya bantu proseskan hari ini!"`
+        pricing: {
+          36: {
+            P99:  { monthly: 167, low: 1512, full: 3024 },
+            F129: { monthly: 164, low: 1476, full: 2952 },
+            F159: { monthly: 161, low: 1476, full: 2916 },
+            F189: { monthly: 158, low: 1440, full: 2844 }
+          },
+          24: {
+            P99:  { monthly: 248, low: 1488, full: 2976 },
+            F129: { monthly: 244, low: 1464, full: 2928 },
+            F159: { monthly: 241, low: 1464, full: 2904 },
+            F189: { monthly: 238, low: 1440, full: 2856 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"OPPO Find X9 Ultra kamera Ultra (RRP RM6,799) ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — 0% faedah tanpa kad kredit, jom saya bantu proseskan hari ini!"`
       },
       {
         id: 'honor-magic-v6',
@@ -1045,9 +1058,22 @@
         badge: { text: 'FOLDABLE', style: 'bg-slate-800 text-white' },
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"Telefon lipat premium HONOR Magic V6 (RRP RM7,699) ini bermula dari RM${m}/bulan sahaja dengan Unifi EzOwn — sangat sesuai untuk kerja & produktiviti, nak saya semak kelayakan IC tuan/puan?"`
+        pricing: {
+          36: {
+            P99:  { monthly: 181, low: 1656, full: 3276 },
+            F129: { monthly: 177, low: 1620, full: 3204 },
+            F159: { monthly: 174, low: 1584, full: 3132 },
+            F189: { monthly: 171, low: 1548, full: 3096 }
+          },
+          24: {
+            P99:  { monthly: 267, low: 1608, full: 3216 },
+            F129: { monthly: 263, low: 1584, full: 3168 },
+            F159: { monthly: 261, low: 1584, full: 3144 },
+            F189: { monthly: 258, low: 1560, full: 3096 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"Telefon lipat premium HONOR Magic V6 (RRP RM7,699) ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — 0% faedah tanpa kad kredit, nak saya semak kelayakan IC tuan/puan sekarang?"`
       },
       {
         id: 'vivo-x300-ultra',
