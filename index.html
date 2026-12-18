@@ -819,9 +819,22 @@
         badge: { text: 'LOWEST ENTRY', style: 'bg-emerald-600 text-white' },
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"Nak telefon 5G paling jimat dalam lineup EzOwn? realme 15 Pro 5G (RRP RM2,099) ini bermula serendah RM${m}/bulan sahaja — jom saya semak pelan paling sesuai untuk tuan/puan hari ini!"`
+        pricing: {
+          36: {
+            P99:  { monthly: 47, low: 432, full: 864 },
+            F129: { monthly: 43, low: 396, full: 792 },
+            F159: { monthly: 40, low: 360, full: 720 },
+            F189: { monthly: 38, low: 360, full: 684 }
+          },
+          24: {
+            P99:  { monthly: 69, low: 432, full: 840 },
+            F129: { monthly: 65, low: 408, full: 792 },
+            F159: { monthly: 63, low: 384, full: 768 },
+            F189: { monthly: 60, low: 360, full: 720 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"Nak telefon 5G paling jimat tanpa kad kredit & 0% faedah? realme 15 Pro 5G (RRP RM2,099) ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — jom saya semak kelayakan IC tuan/puan hari ini!"`
       },
       {
         id: 'oppo-reno16-5g',
