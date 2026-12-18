@@ -1085,9 +1085,22 @@
         badge: null,
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"vivo X300 Ultra flagship kamera (RRP RM6,799) ini bermula dari RM${m}/bulan di bawah Unifi EzOwn — jom saya semak pelan UNI5G terbaik untuk tuan/puan terus bawa balik hari ini!"`
+        pricing: {
+          36: {
+            P99:  { monthly: 161, low: 1476, full: 2916 },
+            F129: { monthly: 157, low: 1440, full: 2844 },
+            F159: { monthly: 155, low: 1404, full: 2808 },
+            F189: { monthly: 152, low: 1368, full: 2736 }
+          },
+          24: {
+            P99:  { monthly: 238, low: 1440, full: 2856 },
+            F129: { monthly: 234, low: 1416, full: 2808 },
+            F159: { monthly: 231, low: 1392, full: 2784 },
+            F189: { monthly: 229, low: 1392, full: 2760 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"vivo X300 Ultra flagship kamera (RRP RM6,799) ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — 0% faedah tanpa kad kredit, jom saya bantu proseskan hari ini!"`
       },
       {
         id: 'xiaomi-17-ultra',
@@ -1099,9 +1112,22 @@
         badge: null,
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"Xiaomi 17 Ultra (RRP RM5,499) dengan kamera flagship pro bermula dari RM${m}/bulan sahaja dengan Unifi EzOwn — sangat berbaloi berbanding beli tunai, nak saya proseskan sekarang?"`
+        pricing: {
+          36: {
+            P99:  { monthly: 125, low: 1152, full: 2268 },
+            F129: { monthly: 122, low: 1116, full: 2196 },
+            F159: { monthly: 119, low: 1080, full: 2160 },
+            F189: { monthly: 116, low: 1044, full: 2088 }
+          },
+          24: {
+            P99:  { monthly: 185, low: 1128, full: 2232 },
+            F129: { monthly: 181, low: 1104, full: 2184 },
+            F159: { monthly: 178, low: 1080, full: 2136 },
+            F189: { monthly: 176, low: 1056, full: 2112 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"Xiaomi 17 Ultra (RRP RM5,499) dengan kamera flagship pro ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — 0% faedah tanpa kad kredit, nak saya proseskan sekarang?"`
       },
       {
         id: 'samsung-flip8',
@@ -1221,9 +1247,22 @@
         badge: null,
         replacementNote: null,
         freebies: null,
-        pricing: null,
-        getScript: (m) =>
-          `"Samsung S26+ dengan skrin & bateri lebih besar (RRP RM5,399) bermula dari RM${m}/bulan sahaja dengan Unifi EzOwn — boleh terus aktifkan hari ini, jom kita semak!"`
+        pricing: {
+          36: {
+            P99:  { monthly: 129, low: 1188, full: 2340 },
+            F129: { monthly: 128, low: 1152, full: 2304 },
+            F159: { monthly: 126, low: 1152, full: 2268 },
+            F189: { monthly: 124, low: 1116, full: 2232 }
+          },
+          24: {
+            P99:  { monthly: 191, low: 1152, full: 2304 },
+            F129: { monthly: 189, low: 1152, full: 2280 },
+            F159: { monthly: 187, low: 1128, full: 2256 },
+            F189: { monthly: 183, low: 1104, full: 2208 }
+          }
+        },
+        getScript: (m, p, t) =>
+          `"Samsung Galaxy S26+ dengan skrin & bateri lebih besar (RRP RM5,399) ini cuma RM${m}/bulan dengan ${p} (${t} bulan) — 0% faedah tanpa kad kredit, jom kita semak kelayakan hari ini!"`
       },
       {
         id: 'samsung-s26-ultra',
