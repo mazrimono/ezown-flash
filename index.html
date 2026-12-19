@@ -139,6 +139,44 @@
       transform: translateY(-1px);
       box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
     }
+
+    input[type="range"].budget-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0055FF 0%, #FF6600 100%);
+      outline: none;
+    }
+    input[type="range"].budget-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 3px solid #0055FF;
+      box-shadow: 0 2px 6px rgba(0, 85, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].budget-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    .pitch-mode-active #left-catalog-col,
+    .pitch-mode-active #top-control-bar,
+    .pitch-mode-active #closing-script-section,
+    .pitch-mode-active #freebies-showcase-section {
+      display: none !important;
+    }
+    .pitch-mode-active #right-quote-col {
+      grid-column: span 12 / span 12 !important;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      position: static !important;
+    }
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased">
@@ -180,13 +218,24 @@
           </div>
         </button>
 
-        <!-- Official Unifi | TM 80 Corporate Logo Badge -->
-        <div class="shrink-0 bg-white rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-sm ring-1 ring-black/5 flex items-center justify-center">
+        <!-- Right Header Controls: Pitch Mode Toggle + Official Unifi | TM 80 Logo -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-pitch-mode"
+            type="button"
+            title="Switch to clean fullscreen Customer Pitch View"
+            class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-xs"
+          >
+            <span id="pitch-mode-icon">✨</span>
+            <span id="pitch-mode-label" class="hidden sm:inline">Pitch View</span>
+          </button>
+          <div class="shrink-0 bg-white rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 shadow-sm ring-1 ring-black/5 flex items-center justify-center">
           <img
             src="data:image/webp;base64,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"
             alt="Unifi | TM 80 Merentasi Generasi"
             class="h-8 sm:h-11 w-auto object-contain select-none"
           />
+          </div>
         </div>
       </div>
     </header>
@@ -194,7 +243,7 @@
     <main class="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 pt-3 lg:pt-4 space-y-3 lg:space-y-4">
 
       <!-- COMPACT UNIFIED TOP CONTROL BAR (MODE + CONTRACT TERM + PLAN IN ONE SLIM STRIP) -->
-      <section aria-label="Offer Mode, Contract Term and Plan Selector" class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200 shadow-sm space-y-2.5">
+      <section id="top-control-bar" aria-label="Offer Mode, Contract Term and Plan Selector" class="bg-white rounded-2xl p-2.5 sm:p-3 border border-slate-200 shadow-sm space-y-2.5">
         <!-- Row 1: Mode Switcher + Compact Contract Term Pill Side-by-Side -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <!-- Offer Mode Switcher -->
@@ -264,7 +313,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
 
         <!-- LEFT COLUMN: MODEL SELECTOR (STARTS RIGHT AT TOP!) -->
-        <div class="lg:col-span-6">
+        <div id="left-catalog-col" class="lg:col-span-6">
           <section aria-label="All EzOwn Models Selector" class="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <h2 id="model-step-label" class="text-xs font-bold uppercase tracking-wider text-slate-500 truncate">Select EzOwn Instalment Model</h2>
@@ -300,6 +349,36 @@
               <!-- Populated by JS -->
             </div>
 
+            <!-- Interactive Monthly Budget Slider (EzOwn Mode) -->
+            <div id="budget-slider-box" class="bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-slate-700">💰 Customer Monthly Budget</span>
+                <div class="flex items-center gap-1.5">
+                  <span id="budget-readout" class="text-xs font-black text-[#0055FF] tabular-nums">Any Budget</span>
+                  <button id="btn-budget-reset" type="button" class="hidden text-[10px] font-bold text-[#FF6600] hover:underline">Reset</button>
+                </div>
+              </div>
+              <input
+                id="budget-slider"
+                type="range"
+                min="40"
+                max="320"
+                step="10"
+                value="320"
+                aria-label="Maximum monthly device budget in RM"
+                class="budget-slider w-full"
+              />
+              <div class="flex items-center justify-between text-[10px] font-semibold text-slate-400 tabular-nums">
+                <button type="button" data-quick-budget="70" class="quick-budget-btn hover:text-[#0055FF] transition">≤ RM70</button>
+                <button type="button" data-quick-budget="120" class="quick-budget-btn hover:text-[#0055FF] transition">≤ RM120</button>
+                <button type="button" data-quick-budget="180" class="quick-budget-btn hover:text-[#0055FF] transition">≤ RM180</button>
+                <button type="button" data-quick-budget="320" class="quick-budget-btn hover:text-[#0055FF] transition">All</button>
+              </div>
+            </div>
+
+            <!-- Interactive Brand Filter Chips -->
+            <div id="brand-chips" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5"></div>
+
             <!-- Scrollable Compact Model List (Fits cleanly beside Quote Card) -->
             <div id="model-list" class="model-scroll max-h-[300px] lg:max-h-[470px] overflow-y-auto space-y-1.5 pr-1">
               <!-- Populated by JS -->
@@ -308,7 +387,7 @@
         </div>
 
         <!-- RIGHT COLUMN (STICKY ON WEB): INSTANT QUOTE CARD + CLOSING SCRIPT -->
-        <div class="lg:col-span-6 space-y-3 lg:sticky lg:top-[76px]">
+        <div id="right-quote-col" class="lg:col-span-6 space-y-3 lg:sticky lg:top-[76px]">
 
           <!-- 4. INSTANT QUOTE RESULT CARD -->
           <section id="quote-card" aria-label="Instant Quote Result" class="bg-white rounded-2xl border-2 border-[#0055FF]/20 shadow-md overflow-hidden scroll-mt-24">
@@ -385,6 +464,32 @@
                 class="text-[11px] font-bold text-orange-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-2.5 py-1 rounded-full transition active:scale-95 tabular-nums"
               >
                 ⚡ Save RM26/mth vs 24m
+              </button>
+            </div>
+
+            <!-- Interactive 36m vs 24m Visual Comparison Switcher -->
+            <div id="quote-term-compare" class="mt-2.5 grid grid-cols-2 gap-1.5 text-left">
+              <button
+                id="qcard-term-36"
+                type="button"
+                class="p-2 rounded-xl border-2 border-[#0055FF] bg-white transition active:scale-95 flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">36 Months</div>
+                  <div id="qcard-price-36" class="text-sm font-black text-[#0055FF] tabular-nums">RM56/mth</div>
+                </div>
+                <span class="text-[9px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">LOWEST</span>
+              </button>
+              <button
+                id="qcard-term-24"
+                type="button"
+                class="p-2 rounded-xl border border-slate-200 bg-white/70 hover:border-slate-300 transition active:scale-95 flex items-center justify-between"
+              >
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">24 Months</div>
+                  <div id="qcard-price-24" class="text-sm font-black text-slate-700 tabular-nums">RM82/mth</div>
+                </div>
+                <span class="text-[9px] font-bold text-slate-400">Shorter</span>
               </button>
             </div>
           </div>
@@ -531,7 +636,7 @@
       </section>
 
       <!-- 5. COLLAPSIBLE CLOSING SCRIPT (BM) ACCORDION -->
-      <section aria-label="Closing Script BM" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <section id="closing-script-section" aria-label="Closing Script BM" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <button
           id="accordion-toggle"
           type="button"
@@ -578,7 +683,7 @@
       </div>
 
       <!-- 6. QUICK FREEBIES HIGHLIGHTS SUMMARY (RESPONSIVE GRID ON WEB) -->
-      <section aria-label="Models with Freebies" class="mt-4 lg:mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+      <section id="freebies-showcase-section" aria-label="Models with Freebies" class="mt-4 lg:mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
             🎁 All 5 Device Fiesta Freebie Deals
@@ -1691,7 +1796,10 @@
       upfrontDrawerOpen: false,
       sortMode: 'featured', // 'featured' | 'lowest'
       showDailyCost: true,
-      compareIds: []
+      compareIds: [],
+      maxBudget: 320,
+      brandFilter: 'all',
+      pitchMode: false
     };
 
     function formatRM(num) {
@@ -1760,6 +1868,20 @@
       closingScriptText: document.getElementById('closing-script-text'),
       btnCopyScript: document.getElementById('btn-copy-script'),
       freebieShortcuts: document.getElementById('freebie-shortcuts'),
+      btnPitchMode: document.getElementById('btn-pitch-mode'),
+      pitchModeIcon: document.getElementById('pitch-mode-icon'),
+      pitchModeLabel: document.getElementById('pitch-mode-label'),
+      budgetSliderBox: document.getElementById('budget-slider-box'),
+      budgetSlider: document.getElementById('budget-slider'),
+      budgetReadout: document.getElementById('budget-readout'),
+      btnBudgetReset: document.getElementById('btn-budget-reset'),
+      quickBudgetBtns: document.querySelectorAll('.quick-budget-btn'),
+      brandChips: document.getElementById('brand-chips'),
+      quoteTermCompare: document.getElementById('quote-term-compare'),
+      qcardTerm36: document.getElementById('qcard-term-36'),
+      qcardTerm24: document.getElementById('qcard-term-24'),
+      qcardPrice36: document.getElementById('qcard-price-36'),
+      qcardPrice24: document.getElementById('qcard-price-24'),
       btnSortModels: document.getElementById('btn-sort-models'),
       sortLabel: document.getElementById('sort-label'),
       btnZoomImg: document.getElementById('btn-zoom-img'),
@@ -1792,6 +1914,7 @@
       const q = state.search.trim().toLowerCase();
       if (state.mode === 'free') {
         return FREE_MODELS.filter(m => {
+          if (state.brandFilter !== 'all' && m.brand !== state.brandFilter) return false;
           if (state.category === 'rm69-free' && !m.plans.P99_69) return false;
           if (state.category === 'rm0-now') {
             const p = m.plans[state.freePlanId];
@@ -1805,6 +1928,8 @@
         });
       }
       const filtered = MODELS.filter(m => {
+        if (state.brandFilter !== 'all' && m.brand !== state.brandFilter) return false;
+        if (state.maxBudget < 320 && m.pricing[state.term][state.planId].monthly > state.maxBudget) return false;
         if (state.category === 'rm69' && !isRm69Entitled(m.id)) return false;
         if (state.category === 'high-end' && m.tier !== 'high-end') return false;
         if (state.category === 'premium' && m.tier !== 'premium') return false;
@@ -2095,15 +2220,32 @@
               </div>
             </div>
 
-            <div class="text-right shrink-0 pl-1">
-              <div class="text-base font-black tabular-nums leading-none ${active ? 'text-[#0055FF]' : 'text-slate-900'}">
-                ${hasExact ? '' : '<span class="text-[10px] font-bold text-slate-400 mr-0.5">fr</span>'}RM${monthlyVal}
+            <div class="flex items-center gap-2 shrink-0 pl-1">
+              <div class="text-right">
+                <div class="text-base font-black tabular-nums leading-none ${active ? 'text-[#0055FF]' : 'text-slate-900'}">
+                  ${hasExact ? '' : '<span class="text-[10px] font-bold text-slate-400 mr-0.5">fr</span>'}RM${monthlyVal}
+                </div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-0.5">/month</div>
               </div>
-              <div class="text-[10px] font-semibold text-slate-500 mt-0.5">/month</div>
+              <span
+                role="button"
+                tabindex="0"
+                data-vs-model="${model.id}"
+                title="Add to side-by-side compare"
+                class="row-vs-btn px-1.5 py-1 rounded-lg text-[10px] font-extrabold border transition ${state.compareIds.includes(model.id) ? 'bg-[#0055FF] text-white border-[#0055FF]' : 'bg-white text-slate-500 border-slate-200 hover:border-[#0055FF] hover:text-[#0055FF]'}"
+              >VS</span>
             </div>
           </button>
         `;
       }).join('');
+
+      document.querySelectorAll('.row-vs-btn').forEach(vs => {
+        vs.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCompareModel(vs.dataset.vsModel);
+          renderModels();
+        });
+      });
 
       document.querySelectorAll('.model-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2237,6 +2379,7 @@
         els.dockModelPrice.textContent = isFree ? `FREE • RM${plan.monthlyFee}/mth` : `RM${offer.selling} • RM${plan.monthlyFee}/mth`;
         els.quoteInteractivePills.classList.add('hidden');
         els.btnQuoteCompare.classList.add('hidden');
+        els.quoteTermCompare.classList.add('hidden');
 
         if (animate) {
           els.quoteMonthlyWrapper.classList.remove('price-pop');
@@ -2363,8 +2506,19 @@
         els.pillTermSavings.textContent = state.term === 36
           ? `⚡ Save RM${diff}/mth vs 24m`
           : `🔁 Switch to 36m (Save RM${diff}/mth)`;
+        els.quoteTermCompare.classList.remove('hidden');
+        els.qcardPrice36.textContent = `RM${m36}/mth`;
+        els.qcardPrice24.textContent = `RM${m24}/mth`;
+        els.qcardTerm36.className = state.term === 36
+          ? 'p-2 rounded-xl border-2 border-[#0055FF] bg-[#EEF4FF]/60 transition active:scale-95 flex items-center justify-between'
+          : 'p-2 rounded-xl border border-slate-200 bg-white hover:border-[#0055FF]/40 transition active:scale-95 flex items-center justify-between';
+        els.qcardTerm24.className = state.term === 24
+          ? 'p-2 rounded-xl border-2 border-[#0055FF] bg-[#EEF4FF]/60 transition active:scale-95 flex items-center justify-between'
+          : 'p-2 rounded-xl border border-slate-200 bg-white hover:border-[#0055FF]/40 transition active:scale-95 flex items-center justify-between';
+        if (animate) animatePriceRoll(els.quoteMonthlyPrice, displayMonthly);
       } else {
         els.pillTermSavings.classList.add('hidden');
+        els.quoteTermCompare.classList.add('hidden');
       }
     }
 
@@ -2611,8 +2765,11 @@
         state.category = 'all';
         state.search = '';
         els.modelSearch.value = '';
+        state.brandFilter = 'all';
         renderModeTabs();
         renderCategoryTabs();
+        renderBrandChips();
+        renderBudgetUI();
         renderPlans();
         renderModels();
         renderQuote(true);
@@ -2794,6 +2951,110 @@
       }
     });
 
+    let priceAnimFrame = null;
+    function animatePriceRoll(el, targetVal) {
+      const startVal = parseInt(el.dataset.lastVal || targetVal, 10);
+      el.dataset.lastVal = String(targetVal);
+      if (Number.isNaN(startVal) || startVal === targetVal) {
+        el.textContent = targetVal;
+        return;
+      }
+      if (priceAnimFrame) cancelAnimationFrame(priceAnimFrame);
+      const duration = 220;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(startVal + (targetVal - startVal) * eased);
+        if (progress < 1) {
+          priceAnimFrame = requestAnimationFrame(step);
+        } else {
+          el.textContent = targetVal;
+        }
+      }
+      priceAnimFrame = requestAnimationFrame(step);
+    }
+
+    function renderBrandChips() {
+      const source = state.mode === 'free' ? FREE_MODELS : MODELS;
+      const brands = ['all', ...Array.from(new Set(source.map(m => m.brand)))];
+      els.brandChips.innerHTML = brands.map(b => {
+        const active = b === state.brandFilter;
+        const label = b === 'all' ? 'All Brands' : b;
+        return `<button
+          type="button"
+          data-brand="${b}"
+          class="brand-chip-btn shrink-0 px-2 py-1 rounded-md text-[11px] font-bold transition ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}"
+        >${label}</button>`;
+      }).join('');
+      document.querySelectorAll('.brand-chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.brandFilter = btn.dataset.brand;
+          renderBrandChips();
+          renderModels();
+        });
+      });
+    }
+
+    function renderBudgetUI() {
+      els.budgetSliderBox.classList.toggle('hidden', state.mode !== 'ezown');
+      els.budgetSlider.value = String(state.maxBudget);
+      if (state.maxBudget >= 320) {
+        els.budgetReadout.textContent = 'Any Budget';
+        els.btnBudgetReset.classList.add('hidden');
+      } else {
+        els.budgetReadout.textContent = `Up to RM${state.maxBudget}/mth`;
+        els.btnBudgetReset.classList.remove('hidden');
+      }
+    }
+
+    els.budgetSlider.addEventListener('input', (e) => {
+      state.maxBudget = Number(e.target.value);
+      renderBudgetUI();
+      renderModels();
+    });
+
+    els.btnBudgetReset.addEventListener('click', () => {
+      state.maxBudget = 320;
+      renderBudgetUI();
+      renderModels();
+    });
+
+    els.quickBudgetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.maxBudget = Number(btn.dataset.quickBudget);
+        renderBudgetUI();
+        renderModels();
+      });
+    });
+
+    els.qcardTerm36.addEventListener('click', () => {
+      if (state.term === 36) return;
+      state.term = 36;
+      renderTermToggle();
+      renderModels();
+      renderQuote(true);
+    });
+
+    els.qcardTerm24.addEventListener('click', () => {
+      if (state.term === 24) return;
+      state.term = 24;
+      renderTermToggle();
+      renderModels();
+      renderQuote(true);
+    });
+
+    els.btnPitchMode.addEventListener('click', () => {
+      state.pitchMode = !state.pitchMode;
+      document.body.classList.toggle('pitch-mode-active', state.pitchMode);
+      els.pitchModeIcon.textContent = state.pitchMode ? '✕' : '✨';
+      els.pitchModeLabel.textContent = state.pitchMode ? 'Exit Pitch' : 'Pitch View';
+      els.btnPitchMode.className = state.pitchMode
+        ? 'px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] border border-orange-300 text-white text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-sm'
+        : 'px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-xs';
+      showToast(state.pitchMode ? '✨ Customer Pitch View ON — clean screen for customer!' : 'Returned to Full Consultant View');
+    });
+
     // =========================================================================
     // INIT
     // =========================================================================
@@ -2801,6 +3062,8 @@
     renderTermToggle();
     renderPlans();
     renderCategoryTabs();
+    renderBrandChips();
+    renderBudgetUI();
     renderModels();
     renderQuote(false);
     renderFreebieShortcuts();
