@@ -124,6 +124,21 @@
     .brand-interactive:hover .brand-bolt {
       transform: scale(1.12) rotate(-6deg);
     }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .model-btn {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .model-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+    }
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased">
@@ -251,9 +266,19 @@
         <!-- LEFT COLUMN: MODEL SELECTOR (STARTS RIGHT AT TOP!) -->
         <div class="lg:col-span-6">
           <section aria-label="All EzOwn Models Selector" class="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h2 id="model-step-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">Select EzOwn Instalment Model</h2>
-              <span id="model-count-badge" class="text-xs font-bold text-[#0055FF] tabular-nums">25 models</span>
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="model-step-label" class="text-xs font-bold uppercase tracking-wider text-slate-500 truncate">Select EzOwn Instalment Model</h2>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  id="btn-sort-models"
+                  type="button"
+                  title="Toggle sort order"
+                  class="text-[11px] font-bold text-slate-600 hover:text-[#0055FF] bg-slate-100 hover:bg-[#EEF4FF] px-2 py-1 rounded-lg transition active:scale-95 flex items-center gap-1"
+                >
+                  <span id="sort-label">↕ Featured</span>
+                </button>
+                <span id="model-count-badge" class="text-xs font-bold text-[#0055FF] tabular-nums">25</span>
+              </div>
             </div>
 
             <!-- Quick Search -->
@@ -288,14 +313,20 @@
           <!-- 4. INSTANT QUOTE RESULT CARD -->
           <section id="quote-card" aria-label="Instant Quote Result" class="bg-white rounded-2xl border-2 border-[#0055FF]/20 shadow-md overflow-hidden scroll-mt-24">
         <div class="bg-[#0055FF]/5 px-3.5 py-3 border-b border-slate-100 flex items-center gap-3">
-          <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200/90 p-1.5 shadow-sm shrink-0 flex items-center justify-center overflow-hidden">
+          <button
+            id="btn-zoom-img"
+            type="button"
+            title="Tap to zoom phone image"
+            class="group relative w-20 h-20 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0055FF]/50 p-1.5 shadow-sm shrink-0 flex items-center justify-center overflow-hidden transition active:scale-95 cursor-zoom-in"
+          >
             <img
               id="quote-model-img"
               src=""
               alt="Selected phone model"
-              class="w-full h-full object-contain transition-transform duration-200"
+              class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-105"
             />
-          </div>
+            <span class="absolute bottom-1 right-1 bg-slate-900/70 text-white text-[9px] font-bold px-1 rounded opacity-0 group-hover:opacity-100 transition">🔍</span>
+          </button>
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap">
               <span id="quote-tier-pill" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-white">HIGH END</span>
@@ -303,7 +334,17 @@
               <span id="quote-rm69-badge" class="hidden text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-600 text-white">RM69 Plan Entitled</span>
               <span id="quote-rate-status" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Exact Rate Card</span>
             </div>
-            <h2 id="quote-model-name" class="text-lg font-extrabold text-slate-900 leading-tight mt-1">HONOR X9e Pro</h2>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <h2 id="quote-model-name" class="text-lg font-extrabold text-slate-900 leading-tight truncate">HONOR X9e Pro</h2>
+              <button
+                id="btn-quote-compare"
+                type="button"
+                title="Compare this phone side-by-side with another model"
+                class="shrink-0 text-[11px] font-extrabold text-[#0055FF] bg-white hover:bg-[#0055FF] hover:text-white border border-[#0055FF]/30 px-2 py-1 rounded-lg transition active:scale-95"
+              >
+                ⚖️ Compare
+              </button>
+            </div>
             <p id="quote-subtitle" class="text-xs font-medium text-slate-600 mt-0.5 leading-snug">
               RRP RM2,399 • 36 Months • UNI5G Postpaid 99 (Now RM69/mth)
             </p>
@@ -325,6 +366,26 @@
             </div>
             <div id="quote-combined-est" class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200 tabular-nums">
               Est. Total Monthly (Plan + Device): <strong class="text-slate-900">RM125/mth</strong>
+            </div>
+
+            <!-- Interactive Daily Cost & Contract Savings Micro-Pills -->
+            <div id="quote-interactive-pills" class="mt-2 flex flex-wrap items-center justify-center gap-1.5">
+              <button
+                id="pill-daily-cost"
+                type="button"
+                title="Tap to toggle daily cost vs 0% interest highlight"
+                class="text-[11px] font-bold text-[#0055FF] bg-[#EEF4FF] hover:bg-blue-100 border border-[#0055FF]/20 px-2.5 py-1 rounded-full transition active:scale-95 tabular-nums"
+              >
+                ☕ Only RM1.87/day
+              </button>
+              <button
+                id="pill-term-savings"
+                type="button"
+                title="Tap to switch between 36m and 24m contract"
+                class="text-[11px] font-bold text-orange-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-2.5 py-1 rounded-full transition active:scale-95 tabular-nums"
+              >
+                ⚡ Save RM26/mth vs 24m
+              </button>
             </div>
           </div>
 
@@ -441,17 +502,31 @@
             <p id="quote-freebies-note" class="text-[11px] text-orange-900/80 font-medium mt-2 pt-2 border-t border-orange-300/60 leading-snug"></p>
           </div>
 
-          <!-- Primary CTA: Copy Quote for WhatsApp -->
-          <button
-            id="btn-copy-whatsapp"
-            type="button"
-            class="w-full py-3.5 px-4 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] active:scale-[0.98] text-white font-extrabold text-sm shadow-md shadow-orange-500/20 transition flex items-center justify-center gap-2"
-          >
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span id="copy-btn-text">Copy Quote for WhatsApp (BM + EN)</span>
-          </button>
+          <!-- Dual Action Bar: Copy Quote + Direct Send via WhatsApp -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              id="btn-copy-whatsapp"
+              type="button"
+              class="w-full py-3 px-3.5 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-orange-500/20 transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copy-btn-text">Copy Quote (BM+EN)</span>
+            </button>
+
+            <button
+              id="btn-direct-whatsapp"
+              type="button"
+              class="w-full py-3 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Send via WhatsApp</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -550,6 +625,69 @@
         </svg>
         <span>WhatsApp</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Floating Compare Tray (Appears when 1+ models added to compare) -->
+  <div
+    id="compare-tray"
+    class="hidden fixed bottom-16 lg:bottom-5 right-4 z-40 bg-slate-900 text-white rounded-2xl shadow-xl border border-white/10 p-2.5 flex items-center gap-2.5 max-w-[92vw]"
+  >
+    <div id="compare-tray-items" class="flex items-center gap-1.5 text-xs font-bold"></div>
+    <button
+      id="btn-open-compare"
+      type="button"
+      class="px-3 py-1.5 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] text-white text-xs font-extrabold transition active:scale-95 disabled:opacity-40"
+    >
+      Compare Now
+    </button>
+    <button
+      id="btn-clear-compare"
+      type="button"
+      title="Clear comparison"
+      class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center transition"
+    >
+      ✕
+    </button>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div
+    id="compare-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Side-by-Side Model Comparison"
+  >
+    <div class="modal-pop bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-[#0055FF] text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-extrabold tracking-tight">⚖️ Side-by-Side Comparison</h3>
+          <p id="compare-modal-sub" class="text-[11px] text-blue-100 font-medium">36 Months • UNI5G Postpaid 99</p>
+        </div>
+        <button id="btn-close-compare" type="button" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center justify-center transition">✕</button>
+      </div>
+      <div id="compare-modal-body" class="p-4 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Phone Image Zoom Lightbox -->
+  <div
+    id="zoom-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Phone Preview"
+  >
+    <div class="modal-pop bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3 relative">
+      <button id="btn-close-zoom" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition">✕</button>
+      <div class="w-52 h-52 mx-auto rounded-2xl bg-white border border-slate-100 p-2 flex items-center justify-center">
+        <img id="zoom-modal-img" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <div>
+        <div id="zoom-modal-name" class="text-base font-extrabold text-slate-900"></div>
+        <div id="zoom-modal-meta" class="text-xs font-semibold text-[#0055FF] mt-0.5"></div>
+      </div>
     </div>
   </div>
 
@@ -1550,7 +1688,10 @@
       search: '',
       accordionOpen: true,
       upfrontTier: 'zero',
-      upfrontDrawerOpen: false
+      upfrontDrawerOpen: false,
+      sortMode: 'featured', // 'featured' | 'lowest'
+      showDailyCost: true,
+      compareIds: []
     };
 
     function formatRM(num) {
@@ -1619,6 +1760,27 @@
       closingScriptText: document.getElementById('closing-script-text'),
       btnCopyScript: document.getElementById('btn-copy-script'),
       freebieShortcuts: document.getElementById('freebie-shortcuts'),
+      btnSortModels: document.getElementById('btn-sort-models'),
+      sortLabel: document.getElementById('sort-label'),
+      btnZoomImg: document.getElementById('btn-zoom-img'),
+      btnQuoteCompare: document.getElementById('btn-quote-compare'),
+      quoteInteractivePills: document.getElementById('quote-interactive-pills'),
+      pillDailyCost: document.getElementById('pill-daily-cost'),
+      pillTermSavings: document.getElementById('pill-term-savings'),
+      btnDirectWhatsApp: document.getElementById('btn-direct-whatsapp'),
+      compareTray: document.getElementById('compare-tray'),
+      compareTrayItems: document.getElementById('compare-tray-items'),
+      btnOpenCompare: document.getElementById('btn-open-compare'),
+      btnClearCompare: document.getElementById('btn-clear-compare'),
+      compareModal: document.getElementById('compare-modal'),
+      compareModalSub: document.getElementById('compare-modal-sub'),
+      compareModalBody: document.getElementById('compare-modal-body'),
+      btnCloseCompare: document.getElementById('btn-close-compare'),
+      zoomModal: document.getElementById('zoom-modal'),
+      zoomModalImg: document.getElementById('zoom-modal-img'),
+      zoomModalName: document.getElementById('zoom-modal-name'),
+      zoomModalMeta: document.getElementById('zoom-modal-meta'),
+      btnCloseZoom: document.getElementById('btn-close-zoom'),
       toast: document.getElementById('toast'),
       toastMessage: document.getElementById('toast-message')
     };
@@ -1642,7 +1804,7 @@
           return true;
         });
       }
-      return MODELS.filter(m => {
+      const filtered = MODELS.filter(m => {
         if (state.category === 'rm69' && !isRm69Entitled(m.id)) return false;
         if (state.category === 'high-end' && m.tier !== 'high-end') return false;
         if (state.category === 'premium' && m.tier !== 'premium') return false;
@@ -1653,6 +1815,10 @@
         }
         return true;
       });
+      if (state.sortMode === 'lowest') {
+        return filtered.slice().sort((a, b) => a.pricing[state.term][state.planId].monthly - b.pricing[state.term][state.planId].monthly);
+      }
+      return filtered;
     }
 
     function renderModeTabs() {
@@ -2069,6 +2235,8 @@
         els.dockModelImg.alt = model.name;
         els.dockModelName.textContent = model.name;
         els.dockModelPrice.textContent = isFree ? `FREE • RM${plan.monthlyFee}/mth` : `RM${offer.selling} • RM${plan.monthlyFee}/mth`;
+        els.quoteInteractivePills.classList.add('hidden');
+        els.btnQuoteCompare.classList.add('hidden');
 
         if (animate) {
           els.quoteMonthlyWrapper.classList.remove('price-pop');
@@ -2173,6 +2341,31 @@
       els.dockModelImg.alt = model.name;
       els.dockModelName.textContent = model.name;
       els.dockModelPrice.textContent = hasExact ? `RM${displayMonthly}/mth` : `from RM${displayMonthly}/mth`;
+      // Update interactive Daily Cost & 36m vs 24m Savings pills + Compare button
+      els.quoteInteractivePills.classList.remove('hidden');
+      els.btnQuoteCompare.classList.remove('hidden');
+      const inCompare = state.compareIds.includes(model.id);
+      els.btnQuoteCompare.textContent = inCompare ? '✓ Comparing' : '⚖️ Compare';
+      els.btnQuoteCompare.className = inCompare
+        ? 'shrink-0 text-[11px] font-extrabold text-white bg-[#0055FF] border border-[#0055FF] px-2 py-1 rounded-lg transition active:scale-95'
+        : 'shrink-0 text-[11px] font-extrabold text-[#0055FF] bg-white hover:bg-[#0055FF] hover:text-white border border-[#0055FF]/30 px-2 py-1 rounded-lg transition active:scale-95';
+
+      const perDay = (displayMonthly / 30).toFixed(2);
+      els.pillDailyCost.textContent = state.showDailyCost
+        ? `☕ Only RM${perDay}/day`
+        : '✨ 0% Interest • No Credit Card';
+
+      if (hasExact) {
+        const m36 = model.pricing[36][state.planId].monthly;
+        const m24 = model.pricing[24][state.planId].monthly;
+        const diff = m24 - m36;
+        els.pillTermSavings.classList.remove('hidden');
+        els.pillTermSavings.textContent = state.term === 36
+          ? `⚡ Save RM${diff}/mth vs 24m`
+          : `🔁 Switch to 36m (Save RM${diff}/mth)`;
+      } else {
+        els.pillTermSavings.classList.add('hidden');
+      }
     }
 
     function renderFreebieShortcuts() {
@@ -2372,7 +2565,7 @@
         els.copyBtnText.textContent = 'Copied! Ready for WhatsApp ✓';
         showToast('Quote copied! Paste directly into WhatsApp');
         setTimeout(() => {
-          els.copyBtnText.textContent = 'Copy Quote for WhatsApp (BM + EN)';
+          els.copyBtnText.textContent = 'Copy Quote (BM+EN)';
         }, 2000);
       } else {
         showToast('Unable to copy automatically');
@@ -2424,6 +2617,181 @@
         renderModels();
         renderQuote(true);
       });
+    });
+
+    // =========================================================================
+    // INTERACTIVE COMPARE, SORT, PILLS & LIGHTBOX
+    // =========================================================================
+    function renderCompareTray() {
+      if (state.compareIds.length === 0) {
+        els.compareTray.classList.add('hidden');
+        return;
+      }
+      els.compareTray.classList.remove('hidden');
+      els.compareTrayItems.innerHTML = state.compareIds.map(id => {
+        const m = MODELS.find(x => x.id === id);
+        return `<span class="inline-flex items-center gap-1 bg-white/10 px-2 py-1 rounded-lg max-w-[115px] truncate">
+          <img src="${MODEL_IMAGES[id] || ''}" alt="" class="w-4 h-4 rounded bg-white object-contain shrink-0" />
+          <span class="truncate">${m ? m.name : id}</span>
+        </span>`;
+      }).join('<span class="text-orange-400 font-black text-[10px]">VS</span>');
+      els.btnOpenCompare.disabled = state.compareIds.length < 2;
+      els.btnOpenCompare.textContent = state.compareIds.length < 2 ? 'Pick 1 More' : 'Compare (2)';
+    }
+
+    function toggleCompareModel(modelId) {
+      const idx = state.compareIds.indexOf(modelId);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 2) {
+          state.compareIds.shift();
+        }
+        state.compareIds.push(modelId);
+      }
+      renderCompareTray();
+      renderQuote(false);
+      if (state.compareIds.length === 1) {
+        showToast('Added! Pick a 2nd phone to compare side-by-side');
+      } else if (state.compareIds.length === 2) {
+        openCompareModal();
+      }
+    }
+
+    function openCompareModal() {
+      if (state.compareIds.length < 2) return;
+      const m1 = MODELS.find(m => m.id === state.compareIds[0]);
+      const m2 = MODELS.find(m => m.id === state.compareIds[1]);
+      if (!m1 || !m2) return;
+
+      const rawPlan = PLANS.find(p => p.id === state.planId);
+      const p1 = getEffectivePlan(rawPlan, m1);
+      const p2 = getEffectivePlan(rawPlan, m2);
+      const q1 = m1.pricing[state.term][state.planId];
+      const q2 = m2.pricing[state.term][state.planId];
+      const diff = Math.abs(q1.monthly - q2.monthly);
+      const cheaperId = q1.monthly < q2.monthly ? m1.id : q2.monthly < q1.monthly ? m2.id : null;
+
+      els.compareModalSub.textContent = `${state.term} Months Contract • ${rawPlan.shortLabel}`;
+      els.compareModalBody.innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          ${[ { m: m1, p: p1, q: q1 }, { m: m2, p: p2, q: q2 } ].map(({ m, p, q }) => `
+            <div class="rounded-2xl border ${cheaperId === m.id ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/60'} p-3 flex flex-col justify-between space-y-2.5 text-center">
+              <div class="space-y-1.5">
+                ${cheaperId === m.id && diff > 0
+                  ? `<span class="inline-block text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">SAVE RM${diff}/MTH</span>`
+                  : `<span class="inline-block text-[10px] font-bold text-slate-400 px-2 py-0.5">${m.tier === 'premium' ? 'PREMIUM' : 'HIGH END'}</span>`
+                }
+                <div class="w-20 h-20 mx-auto rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center">
+                  <img src="${MODEL_IMAGES[m.id] || ''}" alt="${m.name}" class="w-full h-full object-contain" />
+                </div>
+                <div class="text-sm font-extrabold text-slate-900 leading-tight">${m.name}</div>
+                <div class="text-[11px] font-medium text-slate-500 tabular-nums">RRP ${formatRM(m.rrp)}</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Device / Month</div>
+                <div class="text-2xl font-black text-[#0055FF] tabular-nums leading-tight">RM${q.monthly}</div>
+                <div class="text-[10px] font-semibold text-slate-500 tabular-nums">RM${(q.monthly/30).toFixed(2)}/day</div>
+              </div>
+
+              <div class="text-[11px] space-y-1 text-left bg-white rounded-xl p-2 border border-slate-200/80">
+                <div class="flex justify-between"><span class="text-slate-500">Plan Fee:</span><strong class="tabular-nums">RM${p.monthlyFee}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Total/mth:</span><strong class="text-slate-900 tabular-nums">RM${p.monthlyFee + q.monthly}</strong></div>
+                <div class="flex justify-between"><span class="text-slate-500">Freebies:</span><strong class="${m.freebies ? 'text-[#FF6600]' : 'text-slate-400'}">${m.freebies ? formatRM(m.freebies.totalValue) : '—'}</strong></div>
+              </div>
+
+              <button
+                type="button"
+                data-pick-compare="${m.id}"
+                class="pick-compare-btn w-full py-2 rounded-xl bg-[#0055FF] hover:bg-[#003FCC] text-white text-xs font-extrabold transition active:scale-95"
+              >
+                Quote This Phone
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      els.compareModal.classList.remove('hidden');
+      document.querySelectorAll('.pick-compare-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.modelId = b.dataset.pickCompare;
+          els.compareModal.classList.add('hidden');
+          renderPlans();
+          renderModels();
+          renderQuote(true);
+        });
+      });
+    }
+
+    els.btnSortModels.addEventListener('click', () => {
+      state.sortMode = state.sortMode === 'featured' ? 'lowest' : 'featured';
+      els.sortLabel.textContent = state.sortMode === 'lowest' ? '↓ Lowest RM' : '↕ Featured';
+      els.btnSortModels.className = state.sortMode === 'lowest'
+        ? 'text-[11px] font-extrabold text-white bg-[#0055FF] px-2 py-1 rounded-lg transition active:scale-95 flex items-center gap-1'
+        : 'text-[11px] font-bold text-slate-600 hover:text-[#0055FF] bg-slate-100 hover:bg-[#EEF4FF] px-2 py-1 rounded-lg transition active:scale-95 flex items-center gap-1';
+      renderModels();
+    });
+
+    els.pillDailyCost.addEventListener('click', () => {
+      state.showDailyCost = !state.showDailyCost;
+      renderQuote(false);
+    });
+
+    els.pillTermSavings.addEventListener('click', () => {
+      state.term = state.term === 36 ? 24 : 36;
+      renderTermToggle();
+      renderModels();
+      renderQuote(true);
+    });
+
+    els.btnDirectWhatsApp.addEventListener('click', () => {
+      const msg = buildWhatsAppMessage();
+      const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    els.btnQuoteCompare.addEventListener('click', () => {
+      toggleCompareModel(state.modelId);
+    });
+
+    els.btnOpenCompare.addEventListener('click', openCompareModal);
+
+    els.btnClearCompare.addEventListener('click', () => {
+      state.compareIds = [];
+      renderCompareTray();
+      renderQuote(false);
+    });
+
+    els.btnCloseCompare.addEventListener('click', () => {
+      els.compareModal.classList.add('hidden');
+    });
+
+    els.compareModal.addEventListener('click', (e) => {
+      if (e.target === els.compareModal) els.compareModal.classList.add('hidden');
+    });
+
+    els.btnZoomImg.addEventListener('click', () => {
+      els.zoomModalImg.src = els.quoteModelImg.src;
+      els.zoomModalName.textContent = els.quoteModelName.textContent;
+      els.zoomModalMeta.textContent = els.quoteSubtitle.textContent;
+      els.zoomModal.classList.remove('hidden');
+    });
+
+    els.btnCloseZoom.addEventListener('click', () => {
+      els.zoomModal.classList.add('hidden');
+    });
+
+    els.zoomModal.addEventListener('click', (e) => {
+      if (e.target === els.zoomModal) els.zoomModal.classList.add('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        els.compareModal.classList.add('hidden');
+        els.zoomModal.classList.add('hidden');
+      }
     });
 
     // =========================================================================
