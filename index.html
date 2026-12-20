@@ -257,7 +257,7 @@
               class="mode-btn py-1.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-1.5 bg-[#0055FF] text-white shadow-sm"
             >
               <span>📱 EzOwn Instalment</span>
-              <span class="text-[10px] font-black bg-white/20 px-1.5 py-0.5 rounded-full">25</span>
+              <span class="text-[10px] font-black bg-white/20 px-1.5 py-0.5 rounded-full">23</span>
             </button>
             <button
               id="mode-free"
@@ -1035,33 +1035,6 @@
           `"Untuk Samsung Galaxy A57 5G yang tahan lasak dan senang dipakai harian, ansurannya cuma RM${m}/bulan dengan ${p} (${t} bulan) — kita terus aktifkan hari ini supaya tuan/puan boleh terus guna!"`
       },
       {
-        id: 'vivo-v70-5g',
-        name: 'vivo V70 5G',
-        brand: 'vivo',
-        tier: 'high-end',
-        rrp: 2499,
-        fromMonthly: 49,
-        badge: null,
-        replacementNote: null,
-        freebies: null,
-        pricing: {
-          36: {
-            P99:  { monthly: 57, low: 540, full: 1044 },
-            F129: { monthly: 53, low: 504, full: 972 },
-            F159: { monthly: 51, low: 468, full: 936 },
-            F189: { monthly: 49, low: 468, full: 900 }
-          },
-          24: {
-            P99:  { monthly: 82, low: 504, full: 984 },
-            F129: { monthly: 78, low: 480, full: 936 },
-            F159: { monthly: 75, low: 456, full: 912 },
-            F189: { monthly: 72, low: 432, full: 864 }
-          }
-        },
-        getScript: (m, p, t) =>
-          `"Tuan/Puan, vivo V70 5G (RRP RM2,499) ini layak untuk pelan promo RM69/bulan dan ansuran perantinya cuma RM${m}/bulan dengan ${p} (${t} bulan) — sangat jimat, nak saya proseskan hari ini?"`
-      },
-      {
         id: 'oppo-find-x9-5g',
         name: 'OPPO Find X9 5G',
         brand: 'OPPO',
@@ -1208,33 +1181,6 @@
         },
         getScript: (m, p, t) =>
           `"Tuan/Puan, HONOR Magic9 Pro Max flagship RM5,999 ini cuma RM${m}/bulan dengan ${p} (${t} bulan) dan siap datang dengan pakej hadiah & perlindungan bernilai RM1,890 percuma — memang paling berbaloi hari ini!"`
-      },
-      {
-        id: 'honor-magic8-pro-5g',
-        name: 'HONOR Magic8 Pro 5G',
-        brand: 'HONOR',
-        tier: 'premium',
-        rrp: 4599,
-        fromMonthly: 102,
-        badge: null,
-        replacementNote: null,
-        freebies: null,
-        pricing: {
-          36: {
-            P99:  { monthly: 106, low: 972, full: 1908 },
-            F129: { monthly: 105, low: 972, full: 1908 },
-            F159: { monthly: 103, low: 936, full: 1872 },
-            F189: { monthly: 102, low: 936, full: 1836 }
-          },
-          24: {
-            P99:  { monthly: 155, low: 936, full: 1872 },
-            F129: { monthly: 154, low: 936, full: 1848 },
-            F159: { monthly: 153, low: 936, full: 1848 },
-            F189: { monthly: 152, low: 912, full: 1824 }
-          }
-        },
-        getScript: (m, p, t) =>
-          `"Tuan/Puan, HONOR Magic8 Pro 5G flagship RM4,599 ini layak untuk pelan promo RM69/bulan dan ansurannya cuma RM${m}/bulan dengan ${p} (${t} bulan) — jom saya semak kelayakan tuan/puan sekarang!"`
       },
       {
         id: 'vivo-x500-pro-max',
@@ -1760,7 +1706,7 @@
       }
     ];
 
-    // ALL 16 RM69-ENTITLED EZOWN INSTALMENT MODELS (12 from KFC Menu Page 2 + 4 from RM69 slide)
+    // ALL 14 RM69-ENTITLED EZOWN INSTALMENT MODELS
     const RM69_ENTITLED_IDS = new Set([
       'honor-x9e-pro',
       'vivo-v80-5g',
@@ -1775,9 +1721,7 @@
       'vivo-x500-pro-max',
       'redmagic-12-pro',
       'samsung-galaxy-a57-5g',
-      'xiaomi-17t-pro-5g',
-      'vivo-v70-5g',
-      'honor-magic8-pro-5g'
+      'xiaomi-17t-pro-5g'
     ]);
 
     function isRm69Entitled(modelId) {
@@ -1829,10 +1773,10 @@
     ]);
 
     const CATEGORIES = [
-      { id: 'all',      label: 'All (25)' },
-      { id: 'rm69',     label: '⚡ RM69 Promo (16)' },
-      { id: 'high-end', label: 'High-End (9)' },
-      { id: 'premium',  label: 'Premium >RM4K (16)' },
+      { id: 'all',      label: 'All (23)' },
+      { id: 'rm69',     label: '⚡ RM69 Promo (14)' },
+      { id: 'high-end', label: 'High-End (8)' },
+      { id: 'premium',  label: 'Premium >RM4K (15)' },
       { id: 'freebies', label: '🎁 Freebies (5)' }
     ];
 
@@ -1914,14 +1858,6 @@
         chipset: 'Samsung Exynos 1680 (MY)',
         memory: '8GB / 12GB + 256GB'
       },
-      'vivo-v70-5g': {
-        released: 'Feb 2026',
-        display: '120Hz AMOLED (1.5K)',
-        size: '6.59"',
-        os: 'Android 16 (OriginOS 6)',
-        chipset: 'Snapdragon 7 Gen 4',
-        memory: '8GB / 12GB + 256GB / 512GB'
-      },
       'oppo-find-x9-5g': {
         released: 'Nov 2025',
         display: '120Hz AMOLED',
@@ -1961,14 +1897,6 @@
         os: 'Android 17 (MagicOS 11)',
         chipset: 'Snapdragon 8 Elite Gen 6',
         memory: '12GB / 16GB + 512GB / 1TB'
-      },
-      'honor-magic8-pro-5g': {
-        released: 'Nov 2025',
-        display: '120Hz LTPO OLED',
-        size: '6.71"',
-        os: 'Android 16 (MagicOS 10)',
-        chipset: 'Snapdragon 8 Elite Gen 5',
-        memory: '12GB + 512GB / 16GB + 1TB'
       },
       'vivo-x500-pro-max': {
         released: 'Sep 2026',
