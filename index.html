@@ -2894,24 +2894,27 @@
         const model = FREE_MODELS.find(m => m.id === state.freeModelId);
         const plan = FREE_PLANS.find(p => p.id === state.freePlanId);
         const offer = model.plans[state.freePlanId];
-        const sellingStr = offer.selling === 0 ? 'PERCUMA (RM0)' : formatRM(offer.selling);
+        const sellingStr = offer.selling === 0 ? 'PERCUMA / FREE (RM0)' : formatRM(offer.selling);
         const freePlanLine = plan.id === 'P99_69'
-          ? 'UNI5G Postpaid 99 — RM69/bln (Rebat RM30/bln)'
-          : `UNI5G ${plan.shortLabel} — RM${plan.monthlyFee}/bln`;
+          ? 'UNI5G Postpaid 99 — RM69/bulan (Rebat / Rebate: RM30/bulan)'
+          : `UNI5G ${plan.shortLabel} — RM${plan.monthlyFee}/bulan`;
         const upfrontLine = state.upfrontTier === 'low' && offer.low !== null
-          ? `${formatRM(offer.low)} (Low Advance • T&C apply)`
+          ? `${formatRM(offer.low)} (Bayaran pendahuluan rendah / Low advance payment • T&C apply)`
           : state.upfrontTier === 'max'
-            ? `${formatRM(offer.max)} (Max Advance • T&C apply)`
-            : 'RM0 (T&C apply)';
+            ? `${formatRM(offer.max)} (Bayaran pendahuluan maksimum / Maximum advance payment • T&C apply)`
+            : 'RM0 (Tertakluk pada kelayakan / Subject to eligibility • T&C apply)';
         const lines = [
-          `🔥 Unifi Mobile — Device Fiesta (RM0 Free Phone)`,
-          `📱 ${model.name} (RRP ${formatRM(model.rrp)})`,
-          `📶 ${freePlanLine}`,
-          `📅 Kontrak: 24 Bulan`,
-          `🏷️ Harga Peranti: ${sellingStr}`,
-          `💳 Pelan Bulanan: RM${plan.monthlyFee}/bln`,
-          `💵 Upfront: ${upfrontLine}`,
-          `Berminat untuk tempah? / Ready to reserve? 😊`
+          `Unifi Mobile — Device Fiesta (RM0 Free Phone)`,
+          ``,
+          `📱 Model: ${model.name} (RRP: ${formatRM(model.rrp)})`,
+          `📶 Pelan / Plan: ${freePlanLine}`,
+          `🏷️ Harga Peranti / Device Price: ${sellingStr}`,
+          `📅 Tempoh Kontrak / Contract Period: 24 Bulan / Months`,
+          `🧾 Bayaran Pelan Bulanan / Monthly Plan: RM${plan.monthlyFee}/bulan`,
+          `💵 Bayaran Pendahuluan / Upfront Payment: ${upfrontLine}`,
+          ``,
+          `Berminat untuk membuat tempahan atau perlukan maklumat lanjut?`,
+          `Interested in placing a reservation or need more details? Feel free to reach out!`
         ];
         return lines.join('\n');
       }
@@ -2922,43 +2925,47 @@
       const hasExact = Boolean(model.pricing);
 
       const planLine = plan.isPromo69
-        ? 'UNI5G Postpaid 99 — RM69/bln (Rebat RM30/bln)'
+        ? 'UNI5G Postpaid 99 — RM69/bulan (Rebat / Rebate: RM30/bulan)'
         : plan.id === 'P99'
-          ? 'UNI5G Postpaid 99 — RM99/bln'
-          : `${plan.fullName} — RM${plan.monthlyFee}/bln`;
+          ? 'UNI5G Postpaid 99 — RM99/bulan'
+          : `${plan.fullName} — RM${plan.monthlyFee}/bulan`;
 
       const lines = [
-        `🔥 Unifi EzOwn — Device Fiesta`,
-        `📱 ${model.name} (RRP ${formatRM(model.rrp)})`,
-        `📶 ${planLine}`
+        `Unifi EzOwn — Device Fiesta`,
+        ``,
+        `📱 Model: ${model.name} (RRP: ${formatRM(model.rrp)})`,
+        `📶 Pelan / Plan: ${planLine}`
       ];
 
       if (hasExact) {
         const quote = model.pricing[state.term][state.planId];
         const combined = plan.monthlyFee + quote.monthly;
         const upfrontLine = state.upfrontTier === 'low'
-          ? `${formatRM(quote.low)} (Low Advance • T&C apply)`
+          ? `${formatRM(quote.low)} (Bayaran pendahuluan rendah / Low advance payment • T&C apply)`
           : state.upfrontTier === 'max'
-            ? `${formatRM(quote.full)} (Max Advance • T&C apply)`
-            : 'RM0 (T&C apply)';
-        lines.push(`📅 Kontrak: ${state.term} Bulan`);
-        lines.push(`💳 Device Installment: RM${quote.monthly}/bln`);
-        lines.push(`🧾 Jumlah / Total: RM${combined}/bln`);
-        lines.push(`💵 Upfront: ${upfrontLine}`);
+            ? `${formatRM(quote.full)} (Bayaran pendahuluan maksimum / Maximum advance payment • T&C apply)`
+            : 'RM0 (Tertakluk pada kelayakan / Subject to eligibility • T&C apply)';
+        lines.push(`💳 Ansuran Peranti / Device Installment: RM${quote.monthly}/bulan`);
+        lines.push(`📅 Tempoh Kontrak / Contract Period: ${state.term} Bulan / Months`);
+        lines.push(`🧾 Jumlah Bulanan / Total Monthly: RM${combined}/bulan`);
+        lines.push(`💵 Bayaran Pendahuluan / Upfront Payment: ${upfrontLine}`);
       } else {
-        lines.push(`📅 Kontrak: ${state.term} Bulan`);
-        lines.push(`💳 Device Installment: Dari RM${model.fromMonthly}/bln`);
-        lines.push(`💵 Upfront: RM0 (T&C apply)`);
+        lines.push(`💳 Ansuran Peranti / Device Installment: Dari RM${model.fromMonthly}/bulan`);
+        lines.push(`📅 Tempoh Kontrak / Contract Period: ${state.term} Bulan / Months`);
+        lines.push(`💵 Bayaran Pendahuluan / Upfront Payment: RM0 (Tertakluk pada kelayakan / Subject to eligibility • T&C apply)`);
       }
 
       if (model.freebies) {
-        lines.push(`🎁 Freebies (Worth ${formatRM(model.freebies.totalValue)}):`);
+        lines.push(``);
+        lines.push(`🎁 Hadiah Percuma / Freebies (Worth ${formatRM(model.freebies.totalValue)}):`);
         model.freebies.items.forEach(item => {
           lines.push(`• ${item}`);
         });
       }
 
-      lines.push(`Berminat untuk tempah? / Ready to reserve? 😊`);
+      lines.push(``);
+      lines.push(`Berminat untuk membuat tempahan atau perlukan maklumat lanjut?`);
+      lines.push(`Interested in placing a reservation or need more details? Feel free to reach out!`);
 
       return lines.join('\n');
     }
