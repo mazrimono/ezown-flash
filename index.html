@@ -486,9 +486,9 @@
                     <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">⚡ Chipset (MY)</div>
                     <div id="spec-chipset" class="text-[11px] font-extrabold text-[#0055FF] leading-snug mt-0.5">—</div>
                   </div>
-                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 col-span-2 sm:col-span-1">
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 col-span-2 sm:col-span-3">
                     <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">💾 Memory</div>
-                    <div id="spec-memory" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
+                    <div id="spec-memory" class="text-[11px] font-semibold text-slate-600 leading-snug mt-0.5">—</div>
                   </div>
                 </div>
               </div>
@@ -2663,6 +2663,8 @@
       }
     }
 
+    const MEMORY_BOX_NOTE = 'Kindly refer to the information printed on the phone box for the most accurate storage specifications.';
+
     function renderSpecs(modelId, modelName) {
       const s = MODEL_SPECS[modelId];
       if (!s) return;
@@ -2671,7 +2673,7 @@
       els.specDisplay.textContent = s.display;
       els.specOs.textContent = s.os;
       els.specChipset.textContent = s.chipset;
-      els.specMemory.textContent = s.memory;
+      els.specMemory.textContent = MEMORY_BOX_NOTE;
       els.specGsmLink.href = 'https://www.gsmarena.com/res.php3?sSearch=' + encodeURIComponent(modelName);
     }
 
@@ -3224,7 +3226,7 @@
                 <div><span class="text-slate-400 font-semibold">Released:</span> <strong class="text-slate-800">${sp.released || '—'}</strong></div>
                 <div><span class="text-slate-400 font-semibold">Screen:</span> <strong class="text-slate-800">${sp.size || ''} ${sp.display || '—'}</strong></div>
                 <div><span class="text-slate-400 font-semibold">Chipset:</span> <strong class="text-[#0055FF]">${sp.chipset || '—'}</strong></div>
-                <div><span class="text-slate-400 font-semibold">Memory:</span> <strong class="text-slate-800">${sp.memory || '—'}</strong></div>
+                <div><span class="text-slate-400 font-semibold">Memory:</span> <span class="text-slate-600 font-medium">${MEMORY_BOX_NOTE}</span></div>
                 <div><span class="text-slate-400 font-semibold">OS:</span> <strong class="text-slate-800">${sp.os || '—'}</strong></div>
               </div>
 
