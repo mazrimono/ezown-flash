@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>EzOwn Flash — Instant Pitch. Faster Close. | EzOwn Pocket Guide • URSELPJ</title>
   <meta name="description" content="Mobile-first & desktop sales closing quote calculator for all 21 Unifi EzOwn smartphone models for Unifi Retail Selangor & PJ (URSELPJ) consultants." />
   <meta name="theme-color" content="#0055FF" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="EzOwn Flash" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230055FF'/%3E%3Crect x='10' y='10' width='44' height='44' rx='11' fill='%23FF6600'/%3E%3Cpath d='M35 16L19 35h12l-2 13 16-19H33l2-13z' fill='white'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -415,14 +415,28 @@
             </div>
             <div class="flex items-center justify-between gap-2 mt-1">
               <h2 id="quote-model-name" class="text-lg font-extrabold text-slate-900 leading-tight truncate">HONOR X9e Pro</h2>
-              <button
-                id="btn-quote-compare"
-                type="button"
-                title="Compare this phone side-by-side with another model"
-                class="shrink-0 text-[11px] font-extrabold text-[#0055FF] bg-white hover:bg-[#0055FF] hover:text-white border border-[#0055FF]/30 px-2 py-1 rounded-lg transition active:scale-95"
-              >
-                ⚖️ Compare
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  id="btn-toggle-specs"
+                  type="button"
+                  aria-expanded="false"
+                  title="View verified Malaysia phone specifications"
+                  class="text-[11px] font-extrabold text-slate-700 bg-white hover:bg-slate-900 hover:text-white border border-slate-300 px-2 py-1 rounded-lg transition active:scale-95 flex items-center gap-1"
+                >
+                  <span>📱 Specs</span>
+                  <svg id="specs-chevron" class="w-3 h-3 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <button
+                  id="btn-quote-compare"
+                  type="button"
+                  title="Compare this phone side-by-side with another model"
+                  class="shrink-0 text-[11px] font-extrabold text-[#0055FF] bg-white hover:bg-[#0055FF] hover:text-white border border-[#0055FF]/30 px-2 py-1 rounded-lg transition active:scale-95"
+                >
+                  ⚖️ Compare
+                </button>
+              </div>
             </div>
             <p id="quote-subtitle" class="text-xs font-medium text-slate-600 mt-0.5 leading-snug">
               RRP RM2,399 • 36 Months • UNI5G Postpaid 99 (Now RM69/mth)
@@ -432,6 +446,55 @@
         </div>
 
         <div class="p-3.5 space-y-3">
+          <!-- Collapsible Malaysia Phone Specifications Drawer (0px height when closed) -->
+          <div id="specs-drawer" class="accordion-content">
+            <div class="accordion-inner">
+              <div class="rounded-xl p-3 bg-gradient-to-br from-slate-50 to-blue-50/40 border border-slate-200 space-y-2.5 mb-0.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1">
+                    <span>📱 Key Specs (Malaysia)</span>
+                  </span>
+                  <a
+                    id="spec-gsm-link"
+                    href="https://www.gsmarena.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[10px] font-extrabold text-[#0055FF] hover:underline flex items-center gap-0.5"
+                  >
+                    <span>GSMArena</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-left">
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">📅 Released</div>
+                    <div id="spec-released" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">📐 Size</div>
+                    <div id="spec-size" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 col-span-2 sm:col-span-1">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">🖥️ Display</div>
+                    <div id="spec-display" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">🤖 OS</div>
+                    <div id="spec-os" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">⚡ Chipset (MY)</div>
+                    <div id="spec-chipset" class="text-[11px] font-extrabold text-[#0055FF] leading-snug mt-0.5">—</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 col-span-2 sm:col-span-1">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">💾 Memory</div>
+                    <div id="spec-memory" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Extra-Large Monthly Device Instalment -->
           <div class="text-center py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200/80">
             <div id="quote-monthly-label" class="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -1807,6 +1870,278 @@
     }
 
     // =========================================================================
+    // VERIFIED MALAYSIA PHONE SPECIFICATIONS (GSMArena & Official MY Sites)
+    // =========================================================================
+    const MODEL_SPECS = {
+      // --- EZOWN INSTALMENT (25 MODELS) ---
+      'honor-x9e-pro': {
+        released: 'Sep 2026',
+        display: '120Hz LTPS AMOLED (1.5K)',
+        size: '6.8"',
+        os: 'Android 16 (MagicOS 10)',
+        chipset: 'Snapdragon 6 Gen 5',
+        memory: '8GB + 256GB / 512GB'
+      },
+      'vivo-v80-5g': {
+        released: 'Oct 2026',
+        display: '144Hz AMOLED',
+        size: '6.59"',
+        os: 'Android 17 (OriginOS 7)',
+        chipset: 'Snapdragon 7 Gen 4',
+        memory: '8GB / 12GB + 256GB / 512GB'
+      },
+      'honor-600-pro-5g': {
+        released: 'May 2026',
+        display: '120Hz AMOLED',
+        size: '6.57"',
+        os: 'Android 16 (MagicOS 10)',
+        chipset: 'Snapdragon 8 Elite',
+        memory: '12GB + 256GB / 512GB'
+      },
+      'xiaomi-17t-pro-5g': {
+        released: 'Sep 2026',
+        display: '144Hz AMOLED (1.5K)',
+        size: '6.83"',
+        os: 'Android 16 (HyperOS 3)',
+        chipset: 'MediaTek Dimensity 9500 (3nm)',
+        memory: '12GB + 256GB / 512GB / 1TB'
+      },
+      'samsung-galaxy-a57-5g': {
+        released: 'Apr 2026',
+        display: '120Hz Super AMOLED',
+        size: '6.7"',
+        os: 'Android 16 (One UI 8.5)',
+        chipset: 'Samsung Exynos 1680 (MY)',
+        memory: '8GB / 12GB + 256GB'
+      },
+      'vivo-v70-5g': {
+        released: 'Feb 2026',
+        display: '120Hz AMOLED (1.5K)',
+        size: '6.59"',
+        os: 'Android 16 (OriginOS 6)',
+        chipset: 'Snapdragon 7 Gen 4',
+        memory: '8GB / 12GB + 256GB / 512GB'
+      },
+      'oppo-find-x9-5g': {
+        released: 'Nov 2025',
+        display: '120Hz AMOLED',
+        size: '6.59"',
+        os: 'Android 16 (ColorOS 16)',
+        chipset: 'MediaTek Dimensity 9500',
+        memory: '16GB + 512GB (MY)'
+      },
+      'vivo-x300-pro-5g': {
+        released: 'Nov 2025',
+        display: '120Hz LTPO AMOLED',
+        size: '6.78"',
+        os: 'Android 16 (OriginOS 6)',
+        chipset: 'MediaTek Dimensity 9500',
+        memory: '12GB + 256GB / 16GB + 512GB'
+      },
+      'realme-15-pro-5g': {
+        released: 'Jul 2025',
+        display: '144Hz HyperGlow AMOLED',
+        size: '6.8"',
+        os: 'Android 15 (realme UI 6.0)',
+        chipset: 'Snapdragon 7 Gen 4',
+        memory: '8GB / 12GB + 256GB / 512GB'
+      },
+      'oppo-reno16-5g': {
+        released: 'Mid 2026',
+        display: '120Hz AMOLED',
+        size: '6.57"',
+        os: 'Android 16 (ColorOS 16)',
+        chipset: 'Snapdragon 7 Gen 4',
+        memory: '12GB + 256GB / 512GB'
+      },
+      'honor-magic9-pro-max': {
+        released: 'Nov 2026',
+        display: '120Hz LTPO OLED',
+        size: '6.8"',
+        os: 'Android 17 (MagicOS 11)',
+        chipset: 'Snapdragon 8 Elite Gen 6',
+        memory: '12GB / 16GB + 512GB / 1TB'
+      },
+      'honor-magic8-pro-5g': {
+        released: 'Nov 2025',
+        display: '120Hz LTPO OLED',
+        size: '6.71"',
+        os: 'Android 16 (MagicOS 10)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '12GB + 512GB / 16GB + 1TB'
+      },
+      'vivo-x500-pro-max': {
+        released: 'Sep 2026',
+        display: '144Hz 2K LTPO AMOLED',
+        size: '6.85"',
+        os: 'Android 17 (OriginOS 7)',
+        chipset: 'MediaTek Dimensity 9600 Pro',
+        memory: '12GB / 16GB + 256GB / 512GB'
+      },
+      'redmagic-12-pro': {
+        released: 'Nov 2026',
+        display: '185Hz BOE X11 1.5K AMOLED',
+        size: '6.85"',
+        os: 'Android 17 (REDMAGIC OS 12)',
+        chipset: 'Snapdragon 8 Elite Gen 6',
+        memory: '12GB / 16GB + 256GB / 512GB / 1TB'
+      },
+      'oppo-find-x10-pro-max': {
+        released: 'Sep 2026',
+        display: '120Hz LTPO AMOLED',
+        size: '6.78"',
+        os: 'Android 17 (ColorOS 17)',
+        chipset: 'MediaTek Dimensity 9600 Pro (2nm)',
+        memory: '16GB + 512GB (MY)'
+      },
+      'oppo-find-x9-ultra': {
+        released: 'Apr 2026',
+        display: '120Hz WQHD+ LTPO AMOLED',
+        size: '6.82"',
+        os: 'Android 16 (ColorOS 16)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '12GB + 512GB (MY)'
+      },
+      'honor-magic-v6': {
+        released: 'Jun 2026 (MY)',
+        display: '120Hz Foldable LTPO2 AMOLED',
+        size: '7.95" Inner / 6.52" Cover',
+        os: 'Android 16 (MagicOS 10)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '16GB + 512GB (MY)'
+      },
+      'vivo-x300-ultra': {
+        released: 'Apr 2026',
+        display: '120Hz 2K LTPO AMOLED',
+        size: '6.82"',
+        os: 'Android 16 (OriginOS 6)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '12GB / 16GB + 512GB / 1TB'
+      },
+      'xiaomi-17-ultra': {
+        released: 'Feb 2026',
+        display: '120Hz LTPO AMOLED',
+        size: '6.73"',
+        os: 'Android 16 (HyperOS 3)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '12GB / 16GB + 512GB / 1TB'
+      },
+      'samsung-flip8': {
+        released: 'Jul 2026',
+        display: '120Hz Foldable Dynamic AMOLED 2X',
+        size: '6.9" Main / 4.1" Cover',
+        os: 'Android 17 (One UI 9.0)',
+        chipset: 'Samsung Exynos 2600 (2nm • MY)',
+        memory: '12GB + 256GB / 512GB'
+      },
+      'samsung-z-fold8': {
+        released: 'Jul 2026',
+        display: '120Hz Foldable Dynamic AMOLED 2X',
+        size: '8.0" Main / 6.5" Cover',
+        os: 'Android 17 (One UI 9.0)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '12GB / 16GB + 256GB / 512GB / 1TB'
+      },
+      'samsung-galaxy-z-fold8-ultra': {
+        released: 'Jul 2026',
+        display: '120Hz Foldable Dynamic AMOLED 2X',
+        size: '8.2" Main / 6.5" Cover',
+        os: 'Android 17 (One UI 9.0)',
+        chipset: 'Snapdragon 8 Elite Gen 5',
+        memory: '16GB + 512GB / 1TB'
+      },
+      'samsung-s26': {
+        released: 'Feb 2026',
+        display: '120Hz Dynamic AMOLED 2X',
+        size: '6.3"',
+        os: 'Android 16 (One UI 8.5)',
+        chipset: 'Samsung Exynos 2600 (2nm • MY)',
+        memory: '12GB + 256GB / 512GB'
+      },
+      'samsung-s26-plus': {
+        released: 'Feb 2026',
+        display: '120Hz Dynamic AMOLED 2X',
+        size: '6.7"',
+        os: 'Android 16 (One UI 8.5)',
+        chipset: 'Samsung Exynos 2600 (2nm • MY)',
+        memory: '12GB + 256GB / 512GB'
+      },
+      'samsung-s26-ultra': {
+        released: 'Feb 2026',
+        display: '120Hz Dynamic AMOLED 2X (Privacy)',
+        size: '6.9"',
+        os: 'Android 16 (One UI 8.5)',
+        chipset: 'Snapdragon 8 Elite Gen 5 (MY)',
+        memory: '12GB / 16GB + 256GB / 512GB / 1TB'
+      },
+      // --- RM0 FREE PHONES (8 MODELS) ---
+      'honor-500-smart-5g': {
+        released: '2026',
+        display: '90Hz LCD',
+        size: '6.77"',
+        os: 'Android 15 (MagicOS)',
+        chipset: 'MediaTek Dimensity 6300',
+        memory: '8GB + 256GB'
+      },
+      'samsung-a07-5g': {
+        released: '2026',
+        display: '120Hz PLS LCD (HD+)',
+        size: '6.7"',
+        os: 'Android 16 (One UI 8.0)',
+        chipset: 'MediaTek Dimensity 6300',
+        memory: '4GB / 6GB / 8GB + 128GB / 256GB'
+      },
+      'redmi-note-17-5g': {
+        released: 'Jul 2026',
+        display: '120Hz AMOLED',
+        size: '6.99"',
+        os: 'Android 16 (HyperOS 3.1)',
+        chipset: 'Snapdragon 4 Gen 4',
+        memory: '8GB + 256GB'
+      },
+      'nubia-neo-5-5g': {
+        released: 'Apr 2026',
+        display: '120Hz IPS LCD',
+        size: '6.8"',
+        os: 'Android 16 (MyOS 16)',
+        chipset: 'Unisoc T9300 (6nm)',
+        memory: '8GB + 256GB'
+      },
+      'nubia-air-5g': {
+        released: 'Sep 2025',
+        display: '120Hz AMOLED',
+        size: '6.78"',
+        os: 'Android 15',
+        chipset: 'Unisoc T8300',
+        memory: '8GB + 256GB'
+      },
+      'vivo-y31s-5g': {
+        released: 'Jun 2026 (MY)',
+        display: '120Hz FHD+ IPS LCD',
+        size: '6.72"',
+        os: 'Android 16 (OriginOS)',
+        chipset: 'Snapdragon 4 Gen 2',
+        memory: '8GB + 256GB'
+      },
+      'oppo-a6-5g': {
+        released: 'Late 2025',
+        display: '120Hz LCD',
+        size: '6.57"',
+        os: 'Android 15 (ColorOS 15)',
+        chipset: 'MediaTek Dimensity 6300',
+        memory: '8GB + 256GB'
+      },
+      'honor-600-lite-5g': {
+        released: 'Mar 2026 (MY)',
+        display: '120Hz 1.5K AMOLED',
+        size: '6.6"',
+        os: 'Android 16 (MagicOS 10)',
+        chipset: 'MediaTek Dimensity 7100 Elite',
+        memory: '8GB / 12GB + 256GB'
+      }
+    };
+
+    // =========================================================================
     // DOM ELEMENTS
     // =========================================================================
     const els = {
@@ -1826,6 +2161,16 @@
       modelList: document.getElementById('model-list'),
       quoteCard: document.getElementById('quote-card'),
       quoteModelImg: document.getElementById('quote-model-img'),
+      btnToggleSpecs: document.getElementById('btn-toggle-specs'),
+      specsChevron: document.getElementById('specs-chevron'),
+      specsDrawer: document.getElementById('specs-drawer'),
+      specReleased: document.getElementById('spec-released'),
+      specSize: document.getElementById('spec-size'),
+      specDisplay: document.getElementById('spec-display'),
+      specOs: document.getElementById('spec-os'),
+      specChipset: document.getElementById('spec-chipset'),
+      specMemory: document.getElementById('spec-memory'),
+      specGsmLink: document.getElementById('spec-gsm-link'),
       mobileQuoteDock: document.getElementById('mobile-quote-dock'),
       dockJumpQuote: document.getElementById('dock-jump-quote'),
       dockCopyWhatsApp: document.getElementById('dock-copy-whatsapp'),
@@ -2318,6 +2663,18 @@
       }
     }
 
+    function renderSpecs(modelId, modelName) {
+      const s = MODEL_SPECS[modelId];
+      if (!s) return;
+      els.specReleased.textContent = s.released;
+      els.specSize.textContent = s.size;
+      els.specDisplay.textContent = s.display;
+      els.specOs.textContent = s.os;
+      els.specChipset.textContent = s.chipset;
+      els.specMemory.textContent = s.memory;
+      els.specGsmLink.href = 'https://www.gsmarena.com/res.php3?sSearch=' + encodeURIComponent(modelName);
+    }
+
     function renderQuote(animate = false) {
       if (state.mode === 'free') {
         const model = FREE_MODELS.find(m => m.id === state.freeModelId);
@@ -2328,6 +2685,7 @@
 
         els.quoteModelImg.src = MODEL_IMAGES[model.id] || '';
         els.quoteModelImg.alt = model.name;
+        renderSpecs(model.id, model.name);
 
         els.quoteTierPill.textContent = 'RM0 FREE PHONE BUNDLE';
         els.quoteTierPill.className = 'text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF6600] text-white';
@@ -2401,6 +2759,7 @@
 
       els.quoteModelImg.src = MODEL_IMAGES[model.id] || '';
       els.quoteModelImg.alt = model.name;
+      renderSpecs(model.id, model.name);
 
       els.quoteTierPill.textContent = model.tier === 'premium' ? 'PREMIUM (>RM4K)' : 'HIGH END';
       els.quoteTierPill.className = model.tier === 'premium'
@@ -2832,7 +3191,9 @@
       els.compareModalSub.textContent = `${state.term} Months Contract • ${rawPlan.shortLabel}`;
       els.compareModalBody.innerHTML = `
         <div class="grid grid-cols-2 gap-3">
-          ${[ { m: m1, p: p1, q: q1 }, { m: m2, p: p2, q: q2 } ].map(({ m, p, q }) => `
+          ${[ { m: m1, p: p1, q: q1 }, { m: m2, p: p2, q: q2 } ].map(({ m, p, q }) => {
+            const sp = MODEL_SPECS[m.id] || {};
+            return `
             <div class="rounded-2xl border ${cheaperId === m.id ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/60'} p-3 flex flex-col justify-between space-y-2.5 text-center">
               <div class="space-y-1.5">
                 ${cheaperId === m.id && diff > 0
@@ -2858,6 +3219,15 @@
                 <div class="flex justify-between"><span class="text-slate-500">Freebies:</span><strong class="${m.freebies ? 'text-[#FF6600]' : 'text-slate-400'}">${m.freebies ? formatRM(m.freebies.totalValue) : '—'}</strong></div>
               </div>
 
+              <div class="text-[10px] space-y-1 text-left bg-white rounded-xl p-2 border border-slate-200/80">
+                <div class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 pb-0.5 border-b border-slate-100">📱 Key Specs (MY)</div>
+                <div><span class="text-slate-400 font-semibold">Released:</span> <strong class="text-slate-800">${sp.released || '—'}</strong></div>
+                <div><span class="text-slate-400 font-semibold">Screen:</span> <strong class="text-slate-800">${sp.size || ''} ${sp.display || '—'}</strong></div>
+                <div><span class="text-slate-400 font-semibold">Chipset:</span> <strong class="text-[#0055FF]">${sp.chipset || '—'}</strong></div>
+                <div><span class="text-slate-400 font-semibold">Memory:</span> <strong class="text-slate-800">${sp.memory || '—'}</strong></div>
+                <div><span class="text-slate-400 font-semibold">OS:</span> <strong class="text-slate-800">${sp.os || '—'}</strong></div>
+              </div>
+
               <button
                 type="button"
                 data-pick-compare="${m.id}"
@@ -2866,7 +3236,7 @@
                 Quote This Phone
               </button>
             </div>
-          `).join('')}
+          `; }).join('')}
         </div>
       `;
 
@@ -2907,6 +3277,15 @@
       const msg = buildWhatsAppMessage();
       const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
       window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    els.btnToggleSpecs.addEventListener('click', () => {
+      const isOpen = els.specsDrawer.classList.toggle('open');
+      els.btnToggleSpecs.setAttribute('aria-expanded', String(isOpen));
+      els.specsChevron.classList.toggle('rotate-180', isOpen);
+      els.btnToggleSpecs.className = isOpen
+        ? 'text-[11px] font-extrabold text-white bg-slate-900 border border-slate-900 px-2 py-1 rounded-lg transition active:scale-95 flex items-center gap-1'
+        : 'text-[11px] font-extrabold text-slate-700 bg-white hover:bg-slate-900 hover:text-white border border-slate-300 px-2 py-1 rounded-lg transition active:scale-95 flex items-center gap-1';
     });
 
     els.btnQuoteCompare.addEventListener('click', () => {
