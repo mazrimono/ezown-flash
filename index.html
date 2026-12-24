@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>EzOwn Flash — Instant Pitch. Faster Close. | EzOwn Pocket Guide • URSELPJ</title>
   <meta name="description" content="Mobile-first & desktop sales closing quote calculator for all 21 Unifi EzOwn smartphone models for Unifi Retail Selangor & PJ (URSELPJ) consultants." />
   <meta name="theme-color" content="#0055FF" />
@@ -188,6 +186,8 @@
       position: static !important;
     }
   </style>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased">
 
@@ -541,6 +541,10 @@
                   <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5">
                     <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">⚡ Chipset (MY)</div>
                     <div id="spec-chipset" class="text-[11px] font-extrabold text-[#0055FF] leading-snug mt-0.5">—</div>
+                  </div>
+                  <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 col-span-2 sm:col-span-1">
+                    <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">📷 Main Camera</div>
+                    <div id="spec-camera" class="text-[11px] font-extrabold text-slate-800 leading-snug mt-0.5">—</div>
                   </div>
                   <div class="rounded-lg bg-white border border-slate-200/80 px-2.5 py-1.5 col-span-2 sm:col-span-3">
                     <div class="text-[9px] font-bold uppercase tracking-wide text-slate-400">💾 Memory</div>
@@ -1991,13 +1995,14 @@
     // VERIFIED MALAYSIA PHONE SPECIFICATIONS (GSMArena & Official MY Sites)
     // =========================================================================
     const MODEL_SPECS = {
-      // --- EZOWN INSTALMENT (25 MODELS) ---
+      // --- EZOWN INSTALMENT (22 MODELS) ---
       'honor-x9e-pro': {
         released: 'Sep 2026',
         display: '120Hz LTPS AMOLED (1.5K)',
         size: '6.8"',
         os: 'Android 16 (MagicOS 10)',
         chipset: 'Snapdragon 6 Gen 5',
+        camera: '108MP OIS (f/1.7) + 5MP',
         memory: '8GB + 256GB / 512GB'
       },
       'vivo-v80-5g': {
@@ -2006,6 +2011,7 @@
         size: '6.59"',
         os: 'Android 17 (OriginOS 7)',
         chipset: 'Snapdragon 7 Gen 4',
+        camera: '50MP OIS + 50MP Tele + 8MP UW',
         memory: '8GB / 12GB + 256GB / 512GB'
       },
       'honor-600-pro-5g': {
@@ -2014,6 +2020,7 @@
         size: '6.57"',
         os: 'Android 16 (MagicOS 10)',
         chipset: 'Snapdragon 8 Elite',
+        camera: '200MP OIS (f/1.9) + 12MP UW + Tele',
         memory: '12GB + 256GB / 512GB'
       },
       'xiaomi-17t-pro-5g': {
@@ -2022,6 +2029,7 @@
         size: '6.83"',
         os: 'Android 16 (HyperOS 3)',
         chipset: 'MediaTek Dimensity 9500 (3nm)',
+        camera: '50MP Leica OIS + 50MP 5x Periscope + UW',
         memory: '12GB + 256GB / 512GB / 1TB'
       },
       'samsung-galaxy-a57-5g': {
@@ -2030,6 +2038,7 @@
         size: '6.7"',
         os: 'Android 16 (One UI 8.5)',
         chipset: 'Samsung Exynos 1680 (MY)',
+        camera: '50MP OIS (f/1.8) + 13MP UW + 5MP Macro',
         memory: '8GB / 12GB + 256GB'
       },
       'oppo-find-x9-5g': {
@@ -2038,6 +2047,7 @@
         size: '6.59"',
         os: 'Android 16 (ColorOS 16)',
         chipset: 'MediaTek Dimensity 9500',
+        camera: '50MP Hasselblad OIS + 50MP 3x + 50MP UW',
         memory: '16GB + 512GB (MY)'
       },
       'vivo-x300-pro-5g': {
@@ -2046,6 +2056,7 @@
         size: '6.78"',
         os: 'Android 16 (OriginOS 6)',
         chipset: 'MediaTek Dimensity 9500',
+        camera: '50MP ZEISS OIS + 200MP Periscope + 50MP UW',
         memory: '12GB + 256GB / 16GB + 512GB'
       },
       'oppo-reno16-5g': {
@@ -2054,6 +2065,7 @@
         size: '6.57"',
         os: 'Android 16 (ColorOS 16)',
         chipset: 'Snapdragon 7 Gen 4',
+        camera: '50MP OIS + 50MP 3.5x Tele + 50MP UW',
         memory: '12GB + 256GB / 512GB'
       },
       'honor-magic9-pro-max': {
@@ -2062,6 +2074,7 @@
         size: '6.8"',
         os: 'Android 17 (MagicOS 11)',
         chipset: 'Snapdragon 8 Elite Gen 6',
+        camera: '200MP OIS + 200MP Periscope + 50MP UW',
         memory: '12GB / 16GB + 512GB / 1TB'
       },
       'vivo-x500-pro-max': {
@@ -2070,6 +2083,7 @@
         size: '6.85"',
         os: 'Android 17 (OriginOS 7)',
         chipset: 'MediaTek Dimensity 9600 Pro',
+        camera: '50MP ZEISS OIS + 200MP Periscope + 50MP UW',
         memory: '12GB / 16GB + 256GB / 512GB'
       },
       'redmagic-12-pro': {
@@ -2078,6 +2092,7 @@
         size: '6.85"',
         os: 'Android 17 (REDMAGIC OS 12)',
         chipset: 'Snapdragon 8 Elite Gen 6',
+        camera: '50MP OIS + 50MP Ultrawide',
         memory: '12GB / 16GB + 256GB / 512GB / 1TB'
       },
       'oppo-find-x10-pro-max': {
@@ -2086,6 +2101,7 @@
         size: '6.78"',
         os: 'Android 17 (ColorOS 17)',
         chipset: 'MediaTek Dimensity 9600 Pro (2nm)',
+        camera: '200MP Hasselblad OIS + 200MP + 200MP Triple',
         memory: '16GB + 512GB (MY)'
       },
       'oppo-find-x9-ultra': {
@@ -2094,6 +2110,7 @@
         size: '6.82"',
         os: 'Android 16 (ColorOS 16)',
         chipset: 'Snapdragon 8 Elite Gen 5',
+        camera: '200MP Hasselblad OIS + 200MP Periscope + UW',
         memory: '12GB + 512GB (MY)'
       },
       'honor-magic-v6': {
@@ -2102,6 +2119,7 @@
         size: '7.95" Inner / 6.52" Cover',
         os: 'Android 16 (MagicOS 10)',
         chipset: 'Snapdragon 8 Elite Gen 5',
+        camera: '50MP OIS (f/1.6) + 64MP Tele + 50MP UW',
         memory: '16GB + 512GB (MY)'
       },
       'vivo-x300-ultra': {
@@ -2110,6 +2128,7 @@
         size: '6.82"',
         os: 'Android 16 (OriginOS 6)',
         chipset: 'Snapdragon 8 Elite Gen 5',
+        camera: '200MP ZEISS OIS + 200MP Periscope + 50MP UW',
         memory: '12GB / 16GB + 512GB / 1TB'
       },
       'xiaomi-17-ultra': {
@@ -2118,6 +2137,7 @@
         size: '6.73"',
         os: 'Android 16 (HyperOS 3)',
         chipset: 'Snapdragon 8 Elite Gen 5',
+        camera: '50MP Leica 1" OIS + Periscope + UW',
         memory: '12GB / 16GB + 512GB / 1TB'
       },
       'samsung-flip8': {
@@ -2126,6 +2146,7 @@
         size: '6.9" Main / 4.1" Cover',
         os: 'Android 17 (One UI 9.0)',
         chipset: 'Samsung Exynos 2600 (2nm • MY)',
+        camera: '50MP OIS (f/1.8) + 12MP Ultrawide',
         memory: '12GB + 256GB / 512GB'
       },
       'samsung-z-fold8': {
@@ -2134,6 +2155,7 @@
         size: '8.0" Main / 6.5" Cover',
         os: 'Android 17 (One UI 9.0)',
         chipset: 'Snapdragon 8 Elite Gen 5',
+        camera: '50MP OIS (f/1.8) + 12MP UW + 10MP 3x Tele',
         memory: '12GB / 16GB + 256GB / 512GB / 1TB'
       },
       'samsung-galaxy-z-fold8-ultra': {
@@ -2142,6 +2164,7 @@
         size: '8.2" Main / 6.5" Cover',
         os: 'Android 17 (One UI 9.0)',
         chipset: 'Snapdragon 8 Elite Gen 5',
+        camera: '200MP OIS (f/1.7) + 50MP UW + 10MP 3x Tele',
         memory: '16GB + 512GB / 1TB'
       },
       'samsung-s26': {
@@ -2150,6 +2173,7 @@
         size: '6.3"',
         os: 'Android 16 (One UI 8.5)',
         chipset: 'Samsung Exynos 2600 (2nm • MY)',
+        camera: '50MP OIS (f/1.8) + 10MP 3x Tele + 12MP UW',
         memory: '12GB + 256GB / 512GB'
       },
       'samsung-s26-plus': {
@@ -2158,6 +2182,7 @@
         size: '6.7"',
         os: 'Android 16 (One UI 8.5)',
         chipset: 'Samsung Exynos 2600 (2nm • MY)',
+        camera: '50MP OIS (f/1.8) + 10MP 3x Tele + 12MP UW',
         memory: '12GB + 256GB / 512GB'
       },
       'samsung-s26-ultra': {
@@ -2166,6 +2191,7 @@
         size: '6.9"',
         os: 'Android 16 (One UI 8.5)',
         chipset: 'Snapdragon 8 Elite Gen 5 (MY)',
+        camera: '200MP OIS (f/1.4) + 50MP 5x + 50MP UW + 10MP 3x',
         memory: '12GB / 16GB + 256GB / 512GB / 1TB'
       },
       // --- RM0 FREE PHONES (8 MODELS) ---
@@ -2175,6 +2201,7 @@
         size: '6.77"',
         os: 'Android 15 (MagicOS)',
         chipset: 'MediaTek Dimensity 6300',
+        camera: '50MP (f/1.8) Dual AI',
         memory: '8GB + 256GB'
       },
       'samsung-a07-5g': {
@@ -2183,6 +2210,7 @@
         size: '6.7"',
         os: 'Android 16 (One UI 8.0)',
         chipset: 'MediaTek Dimensity 6300',
+        camera: '50MP (f/1.8) + 2MP Depth',
         memory: '4GB / 6GB / 8GB + 128GB / 256GB'
       },
       'redmi-note-17-5g': {
@@ -2191,6 +2219,7 @@
         size: '6.99"',
         os: 'Android 16 (HyperOS 3.1)',
         chipset: 'Snapdragon 4 Gen 4',
+        camera: '50MP OIS (f/1.59) + 2MP Macro',
         memory: '8GB + 256GB'
       },
       'nubia-neo-5-5g': {
@@ -2199,6 +2228,7 @@
         size: '6.8"',
         os: 'Android 16 (MyOS 16)',
         chipset: 'Unisoc T9300 (6nm)',
+        camera: '50MP Main + 2MP Depth',
         memory: '8GB + 256GB'
       },
       'nubia-air-5g': {
@@ -2207,6 +2237,7 @@
         size: '6.78"',
         os: 'Android 15',
         chipset: 'Unisoc T8300',
+        camera: '50MP (f/1.6) + 2MP Depth',
         memory: '8GB + 256GB'
       },
       'vivo-y31s-5g': {
@@ -2215,6 +2246,7 @@
         size: '6.72"',
         os: 'Android 16 (OriginOS)',
         chipset: 'Snapdragon 4 Gen 2',
+        camera: '50MP HD Main + 2MP Bokeh',
         memory: '8GB + 256GB'
       },
       'oppo-a6-5g': {
@@ -2223,6 +2255,7 @@
         size: '6.57"',
         os: 'Android 15 (ColorOS 15)',
         chipset: 'MediaTek Dimensity 6300',
+        camera: '50MP (f/1.8) + 2MP Dual',
         memory: '8GB + 256GB'
       },
       'honor-600-lite-5g': {
@@ -2231,6 +2264,7 @@
         size: '6.6"',
         os: 'Android 16 (MagicOS 10)',
         chipset: 'MediaTek Dimensity 7100 Elite',
+        camera: '108MP (f/1.8) + 5MP Ultrawide',
         memory: '8GB / 12GB + 256GB'
       }
     };
@@ -2263,6 +2297,7 @@
       specDisplay: document.getElementById('spec-display'),
       specOs: document.getElementById('spec-os'),
       specChipset: document.getElementById('spec-chipset'),
+      specCamera: document.getElementById('spec-camera'),
       specMemory: document.getElementById('spec-memory'),
       specGsmLink: document.getElementById('spec-gsm-link'),
       mobileQuoteDock: document.getElementById('mobile-quote-dock'),
@@ -2787,6 +2822,7 @@
       els.specDisplay.textContent = s.display;
       els.specOs.textContent = s.os;
       els.specChipset.textContent = s.chipset;
+      els.specCamera.textContent = s.camera || '—';
       els.specMemory.textContent = MEMORY_BOX_NOTE;
       els.specGsmLink.href = 'https://www.gsmarena.com/res.php3?sSearch=' + encodeURIComponent(modelName);
     }
@@ -3355,6 +3391,7 @@
                 <div><span class="text-slate-400 font-semibold">Released:</span> <strong class="text-slate-800">${sp.released || '—'}</strong></div>
                 <div><span class="text-slate-400 font-semibold">Screen:</span> <strong class="text-slate-800">${sp.size || ''} ${sp.display || '—'}</strong></div>
                 <div><span class="text-slate-400 font-semibold">Chipset:</span> <strong class="text-[#0055FF]">${sp.chipset || '—'}</strong></div>
+                <div><span class="text-slate-400 font-semibold">Main Camera:</span> <strong class="text-slate-800">${sp.camera || '—'}</strong></div>
                 <div><span class="text-slate-400 font-semibold">Memory:</span> <span class="text-slate-600 font-medium">${MEMORY_BOX_NOTE}</span></div>
                 <div><span class="text-slate-400 font-semibold">OS:</span> <strong class="text-slate-800">${sp.os || '—'}</strong></div>
               </div>
@@ -3799,7 +3836,7 @@
                 ${isRm69Entitled(m.id) ? '<span class="text-[9px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">⚡ RM69 Plan</span>' : ''}
                 ${m.freebies ? `<span class="text-[9px] font-extrabold bg-orange-100 text-[#C2410C] px-1.5 py-0.5 rounded">🎁 ${formatRM(m.freebies.totalValue)}</span>` : ''}
               </div>
-              <div class="text-[10px] font-semibold text-slate-500 mt-0.5 truncate">${sp.size || ''} ${sp.display || ''} • ${sp.chipset || ''}</div>
+              <div class="text-[10px] font-semibold text-slate-500 mt-0.5 truncate">${state.probingPriority === 'camera' && sp.camera ? '📷 ' + sp.camera : `${sp.size || ''} ${sp.display || ''} • ${sp.chipset || ''}`}</div>
               <div class="text-xs font-black text-[#0055FF] mt-0.5 tabular-nums">RM${mth}/bln <span class="text-[10px] font-semibold text-slate-500">(RM${perDay}/hari • ${state.term}m)</span></div>
             </div>
             <button
