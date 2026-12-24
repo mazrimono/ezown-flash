@@ -166,12 +166,22 @@
     .pitch-mode-active #left-catalog-col,
     .pitch-mode-active #top-control-bar,
     .pitch-mode-active #closing-script-section,
-    .pitch-mode-active #freebies-showcase-section {
+    .pitch-mode-active #freebies-showcase-section,
+    .pitch-mode-active #btn-toggle-upfront-drawer,
+    .pitch-mode-active #upfront-drawer,
+    .pitch-mode-active #quote-rate-status,
+    .pitch-mode-active #brand-internal-sub,
+    .pitch-mode-active #brand-internal-sub-mobile,
+    .pitch-mode-active #app-footer {
       display: none !important;
+    }
+    .pitch-mode-active #customer-pitch-bar,
+    .pitch-mode-active #customer-perks-grid {
+      display: block !important;
     }
     .pitch-mode-active #right-quote-col {
       grid-column: span 12 / span 12 !important;
-      max-width: 540px;
+      max-width: 600px;
       margin-left: auto;
       margin-right: auto;
       width: 100%;
@@ -213,24 +223,33 @@
               </h1>
             </div>
             <div class="text-[11px] sm:text-xs font-extrabold text-[#0055FF] leading-tight truncate mt-1">
-              Instant Pitch. Faster Close. <span class="hidden sm:inline text-slate-500 font-semibold">• EzOwn Pocket Guide • URSELPJ</span>
+              Instant Pitch. Faster Close. <span id="brand-internal-sub" class="hidden sm:inline text-slate-500 font-semibold">• EzOwn Pocket Guide • URSELPJ</span>
             </div>
-            <div class="sm:hidden text-[10px] font-semibold tracking-wide text-slate-500 leading-tight truncate mt-0.5">
+            <div id="brand-internal-sub-mobile" class="sm:hidden text-[10px] font-semibold tracking-wide text-slate-500 leading-tight truncate mt-0.5">
               EzOwn Pocket Guide • URSELPJ
             </div>
           </div>
         </button>
 
-        <!-- Right Header Controls: Pitch Mode Toggle + Official Unifi | TM 80 Logo -->
-        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <!-- Right Header Controls: Smart Probing + Customer View Toggle + Official Unifi | TM 80 Logo -->
+        <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <button
+            id="btn-open-probing"
+            type="button"
+            title="Smart Probing — Cari telefon paling sesuai bersama pelanggan"
+            class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-[#FF6600]/25 text-[#C2410C] text-xs font-extrabold transition active:scale-95 flex items-center gap-1 shadow-xs"
+          >
+            <span>🎯</span>
+            <span class="hidden md:inline">Find Phone</span>
+          </button>
           <button
             id="btn-pitch-mode"
             type="button"
-            title="Switch to clean fullscreen Customer Pitch View"
-            class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#EEF4FF] hover:bg-blue-100 border border-[#0055FF]/20 text-[#0055FF] text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-xs"
+            title="Customer View — Skrin bersih & interaktif untuk tontonan pelanggan"
+            class="px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#EEF4FF] hover:bg-blue-100 border border-[#0055FF]/20 text-[#0055FF] text-xs font-extrabold transition active:scale-95 flex items-center gap-1 shadow-xs"
           >
             <span id="pitch-mode-icon">✨</span>
-            <span id="pitch-mode-label" class="hidden sm:inline">Pitch View</span>
+            <span id="pitch-mode-label" class="hidden sm:inline">Customer View</span>
           </button>
           <div class="shrink-0 flex items-center justify-center pl-1.5 sm:pl-2 border-l border-slate-200">
           <img
@@ -392,6 +411,40 @@
         <!-- RIGHT COLUMN (STICKY ON WEB): INSTANT QUOTE CARD + CLOSING SCRIPT -->
         <div id="right-quote-col" class="lg:col-span-6 space-y-3 lg:sticky lg:top-[76px]">
 
+          <!-- CUSTOMER VIEW INTERACTIVE SHOWCASE BAR (Visible only in Customer View) -->
+          <div id="customer-pitch-bar" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button
+                  id="cust-prev-model"
+                  type="button"
+                  title="Previous phone"
+                  class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-[#EEF4FF] hover:text-[#0055FF] text-slate-700 text-xs font-extrabold transition active:scale-95"
+                >
+                  ◀ Prev
+                </button>
+                <span id="cust-model-index" class="text-[11px] font-extrabold text-slate-500 tabular-nums px-1">1 / 22</span>
+                <button
+                  id="cust-next-model"
+                  type="button"
+                  title="Next phone"
+                  class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-[#EEF4FF] hover:text-[#0055FF] text-slate-700 text-xs font-extrabold transition active:scale-95"
+                >
+                  Next ▶
+                </button>
+              </div>
+              <button
+                id="btn-cust-probing"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] text-white text-xs font-extrabold transition active:scale-95 flex items-center gap-1 shadow-xs"
+              >
+                <span>🎯</span>
+                <span>Cari Telefon / Find Phone</span>
+              </button>
+            </div>
+            <div id="cust-plan-pills" class="grid grid-cols-4 gap-1.5"></div>
+          </div>
+
           <!-- 4. INSTANT QUOTE RESULT CARD -->
           <section id="quote-card" aria-label="Instant Quote Result" class="bg-white rounded-2xl border-2 border-[#0055FF]/20 shadow-md overflow-hidden scroll-mt-24">
         <div class="bg-[#0055FF]/5 px-3.5 py-3 border-b border-slate-100 flex items-center gap-3">
@@ -531,6 +584,45 @@
               >
                 ⚡ Save RM26/mth vs 24m
               </button>
+              <button
+                id="btn-bill-breakdown"
+                type="button"
+                aria-expanded="false"
+                title="Tap to show visual monthly bill breakdown & rebate savings"
+                class="text-[11px] font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full transition active:scale-95"
+              >
+                📊 Bill Breakdown ▾
+              </button>
+            </div>
+
+            <!-- Interactive Visual Monthly Bill Breakdown & Savings Bar (Collapsed by default) -->
+            <div id="bill-breakdown-drawer" class="accordion-content text-left">
+              <div class="accordion-inner">
+                <div class="mt-2.5 p-2.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-700">
+                    <span>📊 Pecahan Bil Bulanan / Monthly Bill</span>
+                    <span id="bill-total-label" class="text-[#0055FF] tabular-nums">RM125/mth</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
+                    <div id="bill-bar-plan" class="bg-[#0055FF] h-full transition-all duration-300" style="width: 55%"></div>
+                    <div id="bill-bar-device" class="bg-[#FF6600] h-full transition-all duration-300" style="width: 45%"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] font-bold">
+                    <span class="flex items-center gap-1 text-slate-700">
+                      <span class="w-2 h-2 rounded-full bg-[#0055FF] inline-block"></span>
+                      <span id="bill-plan-legend">Plan: RM69</span>
+                    </span>
+                    <span class="flex items-center gap-1 text-slate-700">
+                      <span class="w-2 h-2 rounded-full bg-[#FF6600] inline-block"></span>
+                      <span id="bill-device-legend">Device: RM56</span>
+                    </span>
+                  </div>
+                  <div id="bill-rebate-callout" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800 flex items-center justify-between gap-2">
+                    <span>🎉 Rebat RM30/bln Seumur Hidup</span>
+                    <span id="bill-rebate-total" class="font-black text-emerald-700 tabular-nums">Jimat RM1,080!</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Interactive 36m vs 24m Visual Comparison Switcher -->
@@ -701,12 +793,38 @@
         </div>
       </section>
 
-      <!-- 5. COLLAPSIBLE CLOSING SCRIPT (BM) ACCORDION -->
+      <!-- CUSTOMER VIEW INTERACTIVE PERKS GRID (Visible only in Customer View) -->
+      <section id="customer-perks-grid" aria-label="Why Unifi EzOwn" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">✨ Kenapa Pilih Unifi EzOwn?</h3>
+          <span class="text-[10px] font-bold text-[#0055FF]">0% Faedah • Mudah &amp; Cepat</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-xl bg-blue-50/70 border border-blue-200/80 p-2.5">
+            <div class="text-xs font-extrabold text-[#0055FF]">💳 0% Faedah</div>
+            <div class="text-[11px] font-medium text-slate-600 mt-0.5 leading-snug">Tiada kad kredit diperlukan. Cuma IC sahaja.</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-2.5">
+            <div class="text-xs font-extrabold text-emerald-700">✅ RM0 Upfront*</div>
+            <div class="text-[11px] font-medium text-slate-600 mt-0.5 leading-snug">Untuk pelanggan layak berdasarkan rekod bayaran.</div>
+          </div>
+          <div class="rounded-xl bg-orange-50/70 border border-orange-200/80 p-2.5">
+            <div class="text-xs font-extrabold text-[#C2410C]">📶 Unlimited 5G+4G</div>
+            <div class="text-[11px] font-medium text-slate-600 mt-0.5 leading-snug">Data pantas tanpa had di rangkaian Unifi 5G.</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-2.5">
+            <div class="text-xs font-extrabold text-slate-800">📺 Free Unifi TV 2.0</div>
+            <div class="text-[11px] font-medium text-slate-600 mt-0.5 leading-snug">Percuma 70+ saluran hiburan setiap bulan.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. COLLAPSIBLE CLOSING SCRIPT (BM) ACCORDION (Collapsed by default so screen is customer-safe) -->
       <section id="closing-script-section" aria-label="Closing Script BM" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <button
           id="accordion-toggle"
           type="button"
-          aria-expanded="true"
+          aria-expanded="false"
           class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition"
         >
           <div class="flex items-center gap-2">
@@ -717,15 +835,15 @@
             </span>
             <div>
               <h2 class="text-sm font-extrabold text-slate-900">Closing Script (BM)</h2>
-              <p class="text-[11px] font-medium text-slate-500">1-sentence retail counter pitch for selected model</p>
+              <p class="text-[11px] font-medium text-slate-500">Tap to view 1-sentence counter pitch (Staff view)</p>
             </div>
           </div>
-          <svg id="accordion-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="accordion-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
 
-        <div id="accordion-body" class="accordion-content open">
+        <div id="accordion-body" class="accordion-content">
           <div class="accordion-inner">
             <div class="px-4 pb-4 pt-1 border-t border-slate-100">
               <div class="bg-[#F8FAFC] border-l-4 border-[#0055FF] rounded-r-xl p-3 text-sm text-slate-800 leading-relaxed font-medium">
@@ -759,7 +877,7 @@
         <div id="freebie-shortcuts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
       </section>
 
-      <footer class="text-center pt-4 pb-2">
+      <footer id="app-footer" class="text-center pt-4 pb-2">
         <p class="text-[11px] font-medium text-slate-400">
           EzOwn Flash • EzOwn Pocket Guide • URSELPJ (22 EzOwn Instalment + 8 RM0 Free Phones)
         </p>
@@ -858,6 +976,84 @@
       <div>
         <div id="zoom-modal-name" class="text-base font-extrabold text-slate-900"></div>
         <div id="zoom-modal-meta" class="text-xs font-semibold text-[#0055FF] mt-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Smart Probing Wizard Modal (For Staff & Customer Probing Together) -->
+  <div
+    id="probing-modal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Smart Phone Finder"
+  >
+    <div class="modal-pop bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#0055FF] to-[#0044CC] text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-black tracking-tight">🎯 Cari Telefon Sesuai / Find Your Phone</h3>
+          <p class="text-[11px] text-blue-100 font-medium">Pilih keperluan &amp; bajet bulanan untuk cadangan pantas</p>
+        </div>
+        <button id="btn-close-probing" type="button" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center justify-center transition">✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto space-y-4">
+        <!-- Step 1: Customer Priority -->
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">1. Keutamaan Anda / What Matters Most?</div>
+          <div id="probing-priority-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            <button type="button" data-priority="value" class="probe-priority-btn px-2.5 py-2 rounded-xl border-2 border-[#0055FF] bg-[#EEF4FF] text-[#0055FF] text-xs font-extrabold transition active:scale-95 text-left">
+              <div>💰 Bajet Jimat</div>
+              <div class="text-[10px] font-semibold opacity-80">Best Value / Lowest RM</div>
+            </button>
+            <button type="button" data-priority="camera" class="probe-priority-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs font-extrabold transition active:scale-95 text-left">
+              <div>📸 Kamera Pro</div>
+              <div class="text-[10px] font-semibold opacity-75">ZEISS • Leica • Ultra</div>
+            </button>
+            <button type="button" data-priority="battery" class="probe-priority-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs font-extrabold transition active:scale-95 text-left">
+              <div>🔋 Tahan Lasak</div>
+              <div class="text-[10px] font-semibold opacity-75">Battery &amp; Protection</div>
+            </button>
+            <button type="button" data-priority="gaming" class="probe-priority-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs font-extrabold transition active:scale-95 text-left">
+              <div>🎮 Gaming Power</div>
+              <div class="text-[10px] font-semibold opacity-75">144Hz–185Hz Flagship</div>
+            </button>
+            <button type="button" data-priority="foldable" class="probe-priority-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs font-extrabold transition active:scale-95 text-left">
+              <div>📱 Skrin Lipat</div>
+              <div class="text-[10px] font-semibold opacity-75">Flip &amp; Fold Style</div>
+            </button>
+            <button type="button" data-priority="free" class="probe-priority-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs font-extrabold transition active:scale-95 text-left">
+              <div>🎁 RM0 Free Phone</div>
+              <div class="text-[10px] font-semibold opacity-75">Telefon Percuma 5G</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Monthly Device Budget -->
+        <div id="probing-budget-wrap" class="space-y-1.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">2. Bajet Ansuran Peranti / Monthly Device Budget</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-pbudget="all" class="probe-budget-btn py-2 px-1.5 rounded-xl border-2 border-[#0055FF] bg-[#EEF4FF] text-[#0055FF] text-[11px] font-extrabold transition active:scale-95">Semua</button>
+            <button type="button" data-pbudget="70" class="probe-budget-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-extrabold transition active:scale-95">≤ RM70</button>
+            <button type="button" data-pbudget="120" class="probe-budget-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-extrabold transition active:scale-95">≤ RM120</button>
+            <button type="button" data-pbudget="premium" class="probe-budget-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-extrabold transition active:scale-95">&gt; RM120</button>
+          </div>
+        </div>
+
+        <!-- Instant Top 3 Recommendations -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">✨ Cadangan Terbaik / Top Matches</span>
+            <button
+              id="btn-probe-compare-top2"
+              type="button"
+              class="text-[11px] font-extrabold text-[#0055FF] bg-[#EEF4FF] hover:bg-blue-100 px-2.5 py-1 rounded-lg transition active:scale-95"
+            >
+              ⚖️ Bandingkan Top 2
+            </button>
+          </div>
+          <div id="probing-results" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1774,7 +1970,7 @@
       freeModelId: 'honor-500-smart-5g',
       category: 'all',
       search: '',
-      accordionOpen: true,
+      accordionOpen: false,
       upfrontTier: 'zero',
       upfrontDrawerOpen: false,
       sortMode: 'featured', // 'featured' | 'lowest'
@@ -1782,7 +1978,9 @@
       compareIds: [],
       maxBudget: 320,
       brandFilter: 'all',
-      pitchMode: false
+      pitchMode: false,
+      probingPriority: 'value',
+      probingBudget: 'all'
     };
 
     function formatRM(num) {
@@ -2144,6 +2342,26 @@
       zoomModalName: document.getElementById('zoom-modal-name'),
       zoomModalMeta: document.getElementById('zoom-modal-meta'),
       btnCloseZoom: document.getElementById('btn-close-zoom'),
+      btnOpenProbing: document.getElementById('btn-open-probing'),
+      btnCustProbing: document.getElementById('btn-cust-probing'),
+      probingModal: document.getElementById('probing-modal'),
+      btnCloseProbing: document.getElementById('btn-close-probing'),
+      probingBudgetWrap: document.getElementById('probing-budget-wrap'),
+      probingResults: document.getElementById('probing-results'),
+      btnProbeCompareTop2: document.getElementById('btn-probe-compare-top2'),
+      custPrevModel: document.getElementById('cust-prev-model'),
+      custNextModel: document.getElementById('cust-next-model'),
+      custModelIndex: document.getElementById('cust-model-index'),
+      custPlanPills: document.getElementById('cust-plan-pills'),
+      btnBillBreakdown: document.getElementById('btn-bill-breakdown'),
+      billBreakdownDrawer: document.getElementById('bill-breakdown-drawer'),
+      billTotalLabel: document.getElementById('bill-total-label'),
+      billBarPlan: document.getElementById('bill-bar-plan'),
+      billBarDevice: document.getElementById('bill-bar-device'),
+      billPlanLegend: document.getElementById('bill-plan-legend'),
+      billDeviceLegend: document.getElementById('bill-device-legend'),
+      billRebateCallout: document.getElementById('bill-rebate-callout'),
+      billRebateTotal: document.getElementById('bill-rebate-total'),
       toast: document.getElementById('toast'),
       toastMessage: document.getElementById('toast-message')
     };
@@ -2634,8 +2852,10 @@
         els.dockModelName.textContent = model.name;
         els.dockModelPrice.textContent = isFree ? `FREE • RM${plan.monthlyFee}/mth` : `RM${offer.selling} • RM${plan.monthlyFee}/mth`;
         els.quoteInteractivePills.classList.add('hidden');
+        els.billBreakdownDrawer.classList.remove('open');
         els.btnQuoteCompare.classList.add('hidden');
         els.quoteTermCompare.classList.add('hidden');
+        renderCustomerPitchBar();
 
         if (animate) {
           els.quoteMonthlyWrapper.classList.remove('price-pop');
@@ -2700,6 +2920,7 @@
         els.quoteLowAdv.textContent = formatRM(quote.low);
         els.quoteFullAdv.textContent = formatRM(quote.full);
         renderUpfrontUI();
+        renderBillBreakdown(plan.monthlyFee, quote.monthly, plan.isPromo69, state.term);
       } else {
         displayMonthly = model.fromMonthly;
         els.quoteSubtitle.textContent = `RRP ${formatRM(model.rrp)} • Unifi Mobile Device Fiesta Lineup`;
@@ -2715,7 +2936,9 @@
         els.quoteLowAdv.textContent = 'POS';
         els.quoteFullAdv.textContent = 'POS';
         renderUpfrontUI();
+        renderBillBreakdown(plan.monthlyFee, model.fromMonthly, plan.isPromo69, state.term);
       }
+      renderCustomerPitchBar();
 
       if (animate) {
         els.quoteMonthlyWrapper.classList.remove('price-pop');
@@ -3331,15 +3554,334 @@
       renderQuote(true);
     });
 
+    function renderBillBreakdown(planFee, deviceFee, isPromo69, term) {
+      const total = planFee + deviceFee;
+      const planPct = Math.round((planFee / Math.max(1, total)) * 100);
+      const devPct = 100 - planPct;
+      els.billTotalLabel.textContent = `${formatRM(total)}/mth`;
+      els.billBarPlan.style.width = `${planPct}%`;
+      els.billBarDevice.style.width = `${devPct}%`;
+      els.billPlanLegend.textContent = `Plan: RM${planFee} (${planPct}%)`;
+      els.billDeviceLegend.textContent = `Device: RM${deviceFee} (${devPct}%)`;
+      if (isPromo69) {
+        const totalRebate = 30 * term;
+        els.billRebateCallout.classList.remove('hidden');
+        els.billRebateTotal.textContent = `Jimat ${formatRM(totalRebate)} (${term} bln)!`;
+      } else {
+        els.billRebateCallout.classList.add('hidden');
+      }
+    }
+
+    function renderCustomerPitchBar() {
+      if (state.mode === 'free') {
+        const idx = FREE_MODELS.findIndex(m => m.id === state.freeModelId);
+        els.custModelIndex.textContent = `${idx + 1} / ${FREE_MODELS.length}`;
+        const model = FREE_MODELS[idx] || FREE_MODELS[0];
+        els.custPlanPills.className = 'grid grid-cols-3 gap-1.5';
+        els.custPlanPills.innerHTML = FREE_PLANS.map(p => {
+          const valid = Boolean(model.plans[p.id]);
+          const active = state.freePlanId === p.id;
+          return `
+            <button
+              type="button"
+              data-cust-free-plan="${p.id}"
+              ${valid ? '' : 'disabled'}
+              class="cust-free-plan-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold border transition active:scale-95 ${
+                !valid
+                  ? 'opacity-35 cursor-not-allowed bg-slate-50 border-slate-200 text-slate-400'
+                  : active
+                    ? 'bg-[#0055FF] text-white border-[#0055FF] shadow-xs'
+                    : 'bg-slate-50 hover:bg-[#EEF4FF] text-slate-700 border-slate-200'
+              }"
+            >
+              <div>${p.shortLabel}</div>
+              <div class="text-[9px] font-bold opacity-85">RM${p.monthlyFee}/bln</div>
+            </button>
+          `;
+        }).join('');
+        document.querySelectorAll('.cust-free-plan-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.freePlanId = btn.dataset.custFreePlan;
+            renderPlans();
+            renderModels();
+            renderQuote(true);
+          });
+        });
+        return;
+      }
+
+      const idx = MODELS.findIndex(m => m.id === state.modelId);
+      const model = MODELS[idx] || MODELS[0];
+      els.custModelIndex.textContent = `${idx + 1} / ${MODELS.length}`;
+      els.custPlanPills.className = 'grid grid-cols-4 gap-1.5';
+      els.custPlanPills.innerHTML = PLANS.map(rawP => {
+        const p = getEffectivePlan(rawP, model);
+        const active = state.planId === p.id;
+        return `
+          <button
+            type="button"
+            data-cust-plan="${p.id}"
+            class="cust-plan-btn py-1.5 px-1.5 rounded-xl text-[11px] font-extrabold border transition active:scale-95 ${
+              active
+                ? 'bg-[#0055FF] text-white border-[#0055FF] shadow-xs'
+                : 'bg-slate-50 hover:bg-[#EEF4FF] text-slate-700 border-slate-200'
+            }"
+          >
+            <div class="truncate">${p.shortLabel.replace('Postpaid ', 'P')}</div>
+            <div class="text-[9px] font-bold ${active ? 'text-blue-100' : p.isPromo69 ? 'text-emerald-700' : 'text-slate-500'}">RM${p.monthlyFee}/bln</div>
+          </button>
+        `;
+      }).join('');
+      document.querySelectorAll('.cust-plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.planId = btn.dataset.custPlan;
+          renderPlans();
+          renderModels();
+          renderQuote(true);
+        });
+      });
+    }
+
+    function stepCustomerModel(dir) {
+      if (state.mode === 'free') {
+        const idx = FREE_MODELS.findIndex(m => m.id === state.freeModelId);
+        const nextIdx = (idx + dir + FREE_MODELS.length) % FREE_MODELS.length;
+        state.freeModelId = FREE_MODELS[nextIdx].id;
+      } else {
+        const idx = MODELS.findIndex(m => m.id === state.modelId);
+        const nextIdx = (idx + dir + MODELS.length) % MODELS.length;
+        state.modelId = MODELS[nextIdx].id;
+      }
+      renderPlans();
+      renderModels();
+      renderQuote(true);
+    }
+
+    els.custPrevModel.addEventListener('click', () => stepCustomerModel(-1));
+    els.custNextModel.addEventListener('click', () => stepCustomerModel(1));
+
+    els.btnBillBreakdown.addEventListener('click', () => {
+      const isOpen = els.billBreakdownDrawer.classList.toggle('open');
+      els.btnBillBreakdown.setAttribute('aria-expanded', String(isOpen));
+      els.btnBillBreakdown.textContent = isOpen ? '📊 Bill Breakdown ▴' : '📊 Bill Breakdown ▾';
+    });
+
+    // =========================================================================
+    // INTERACTIVE SMART PROBING WIZARD (FOR STAFF + CUSTOMER PROBING)
+    // =========================================================================
+    const PROBING_TAGS = {
+      camera: ['vivo-x500-pro-max', 'oppo-find-x10-pro-max', 'samsung-s26-ultra', 'vivo-x300-ultra', 'oppo-find-x9-ultra', 'xiaomi-17-ultra', 'honor-magic9-pro-max', 'vivo-x300-pro-5g', 'vivo-v80-5g'],
+      battery: ['honor-x9e-pro', 'vivo-v80-5g', 'samsung-galaxy-a57-5g', 'xiaomi-17t-pro-5g', 'honor-magic9-pro-max', 'oppo-reno16-5g'],
+      gaming: ['redmagic-12-pro', 'xiaomi-17t-pro-5g', 'honor-600-pro-5g', 'xiaomi-17-ultra', 'samsung-s26-ultra', 'vivo-x500-pro-max'],
+      foldable: ['samsung-flip8', 'samsung-z-fold8', 'samsung-galaxy-z-fold8-ultra', 'honor-magic-v6']
+    };
+
+    let lastProbingTop2 = [];
+
+    function renderProbingResults() {
+      // Update priority & budget button active styles
+      document.querySelectorAll('.probe-priority-btn').forEach(btn => {
+        const active = btn.dataset.priority === state.probingPriority;
+        btn.className = active
+          ? 'probe-priority-btn px-2.5 py-2 rounded-xl border-2 border-[#0055FF] bg-[#EEF4FF] text-[#0055FF] text-xs font-extrabold transition active:scale-95 text-left'
+          : 'probe-priority-btn px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 text-xs font-extrabold transition active:scale-95 text-left';
+      });
+      document.querySelectorAll('.probe-budget-btn').forEach(btn => {
+        const active = btn.dataset.pbudget === state.probingBudget;
+        btn.className = active
+          ? 'probe-budget-btn py-2 px-1.5 rounded-xl border-2 border-[#0055FF] bg-[#EEF4FF] text-[#0055FF] text-[11px] font-extrabold transition active:scale-95'
+          : 'probe-budget-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-extrabold transition active:scale-95';
+      });
+
+      const isFreePriority = state.probingPriority === 'free';
+      els.probingBudgetWrap.classList.toggle('hidden', isFreePriority);
+
+      if (isFreePriority) {
+        els.btnProbeCompareTop2.classList.add('hidden');
+        const picks = FREE_MODELS.slice(0, 4);
+        els.probingResults.innerHTML = picks.map((m, idx) => {
+          const sp = MODEL_SPECS[m.id] || {};
+          const p69 = m.plans.P99_69;
+          const label = p69 && p69.selling === 0 ? 'FREE on RM69 Plan' : 'FREE on Family 129/159';
+          return `
+            <div class="rounded-2xl border ${idx === 0 ? 'border-[#FF6600]/40 bg-orange-50/40' : 'border-slate-200 bg-slate-50/60'} p-2.5 flex items-center gap-3">
+              <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 p-1 shrink-0 flex items-center justify-center">
+                <img src="${MODEL_IMAGES[m.id] || ''}" alt="${m.name}" class="w-full h-full object-contain" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-slate-900 truncate">${m.name}</span>
+                  <span class="text-[9px] font-extrabold bg-emerald-600 text-white px-1.5 py-0.5 rounded-full">RM0 FREE</span>
+                </div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-0.5 truncate">${sp.size || ''} ${sp.display || ''} • ${sp.chipset || ''}</div>
+                <div class="text-[10px] font-bold text-[#0055FF] mt-0.5">${label}</div>
+              </div>
+              <button
+                type="button"
+                data-probe-pick-free="${m.id}"
+                class="probe-pick-free-btn shrink-0 px-3 py-2 rounded-xl bg-[#0055FF] hover:bg-[#003FCC] text-white text-[11px] font-extrabold transition active:scale-95"
+              >
+                Pilih →
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.probe-pick-free-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.mode = 'free';
+            state.freeModelId = btn.dataset.probePickFree;
+            els.probingModal.classList.add('hidden');
+            renderModeTabs();
+            renderTermToggle();
+            renderPlans();
+            renderCategoryTabs();
+            renderBrandChips();
+            renderBudgetUI();
+            renderModels();
+            renderQuote(true);
+          });
+        });
+        return;
+      }
+
+      // Filter & rank EzOwn models by priority + budget
+      let pool = [...MODELS];
+      const getMth = (m) => m.pricing ? m.pricing[state.term][state.planId].monthly : m.fromMonthly;
+
+      if (state.probingBudget === '70') {
+        pool = pool.filter(m => getMth(m) <= 70);
+      } else if (state.probingBudget === '120') {
+        pool = pool.filter(m => getMth(m) <= 120);
+      } else if (state.probingBudget === 'premium') {
+        pool = pool.filter(m => getMth(m) > 120);
+      }
+
+      if (state.probingPriority === 'value') {
+        pool.sort((a, b) => {
+          const scoreA = getMth(a) - (a.freebies ? 15 : 0) - (isRm69Entitled(a.id) ? 8 : 0);
+          const scoreB = getMth(b) - (b.freebies ? 15 : 0) - (isRm69Entitled(b.id) ? 8 : 0);
+          return scoreA - scoreB;
+        });
+      } else {
+        const preferred = PROBING_TAGS[state.probingPriority] || [];
+        const matched = preferred.map(id => pool.find(m => m.id === id)).filter(Boolean);
+        const rest = pool.filter(m => !preferred.includes(m.id)).sort((a, b) => getMth(a) - getMth(b));
+        pool = [...matched, ...rest];
+      }
+
+      const top3 = pool.slice(0, 3);
+      lastProbingTop2 = top3.slice(0, 2).map(m => m.id);
+      els.btnProbeCompareTop2.classList.toggle('hidden', lastProbingTop2.length < 2);
+
+      if (top3.length === 0) {
+        els.probingResults.innerHTML = `
+          <div class="text-center py-6 rounded-2xl border border-dashed border-slate-200 text-xs text-slate-500">
+            Tiada model dalam bajet ini. Cuba pilih bajet <strong>Semua</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      els.probingResults.innerHTML = top3.map((m, idx) => {
+        const mth = getMth(m);
+        const perDay = (mth / 30).toFixed(2);
+        const sp = MODEL_SPECS[m.id] || {};
+        return `
+          <div class="rounded-2xl border ${idx === 0 ? 'border-[#0055FF]/40 bg-blue-50/40' : 'border-slate-200 bg-slate-50/60'} p-2.5 flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl bg-white border border-slate-200 p-1 shrink-0 flex items-center justify-center relative">
+              <img src="${MODEL_IMAGES[m.id] || ''}" alt="${m.name}" class="w-full h-full object-contain" />
+              ${idx === 0 ? '<span class="absolute -top-1.5 -left-1.5 bg-[#FF6600] text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-xs">#1</span>' : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-extrabold text-slate-900 truncate">${m.name}</span>
+                ${isRm69Entitled(m.id) ? '<span class="text-[9px] font-extrabold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">⚡ RM69 Plan</span>' : ''}
+                ${m.freebies ? `<span class="text-[9px] font-extrabold bg-orange-100 text-[#C2410C] px-1.5 py-0.5 rounded">🎁 ${formatRM(m.freebies.totalValue)}</span>` : ''}
+              </div>
+              <div class="text-[10px] font-semibold text-slate-500 mt-0.5 truncate">${sp.size || ''} ${sp.display || ''} • ${sp.chipset || ''}</div>
+              <div class="text-xs font-black text-[#0055FF] mt-0.5 tabular-nums">RM${mth}/bln <span class="text-[10px] font-semibold text-slate-500">(RM${perDay}/hari • ${state.term}m)</span></div>
+            </div>
+            <button
+              type="button"
+              data-probe-pick="${m.id}"
+              class="probe-pick-btn shrink-0 px-3 py-2 rounded-xl bg-[#0055FF] hover:bg-[#003FCC] text-white text-[11px] font-extrabold transition active:scale-95"
+            >
+              Lihat →
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.probe-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = 'ezown';
+          state.modelId = btn.dataset.probePick;
+          els.probingModal.classList.add('hidden');
+          renderModeTabs();
+          renderTermToggle();
+          renderPlans();
+          renderCategoryTabs();
+          renderBrandChips();
+          renderBudgetUI();
+          renderModels();
+          renderQuote(true);
+        });
+      });
+    }
+
+    function openProbingModal() {
+      renderProbingResults();
+      els.probingModal.classList.remove('hidden');
+    }
+
+    els.btnOpenProbing.addEventListener('click', openProbingModal);
+    els.btnCustProbing.addEventListener('click', openProbingModal);
+    els.btnCloseProbing.addEventListener('click', () => els.probingModal.classList.add('hidden'));
+    els.probingModal.addEventListener('click', (e) => {
+      if (e.target === els.probingModal) els.probingModal.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.probe-priority-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.probingPriority = btn.dataset.priority;
+        renderProbingResults();
+      });
+    });
+
+    document.querySelectorAll('.probe-budget-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.probingBudget = btn.dataset.pbudget;
+        renderProbingResults();
+      });
+    });
+
+    els.btnProbeCompareTop2.addEventListener('click', () => {
+      if (lastProbingTop2.length < 2) return;
+      state.mode = 'ezown';
+      state.compareIds = [...lastProbingTop2];
+      els.probingModal.classList.add('hidden');
+      renderCompareTray();
+      openCompareModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') els.probingModal.classList.add('hidden');
+    });
+
     els.btnPitchMode.addEventListener('click', () => {
       state.pitchMode = !state.pitchMode;
       document.body.classList.toggle('pitch-mode-active', state.pitchMode);
       els.pitchModeIcon.textContent = state.pitchMode ? '✕' : '✨';
-      els.pitchModeLabel.textContent = state.pitchMode ? 'Exit Pitch' : 'Pitch View';
+      els.pitchModeLabel.textContent = state.pitchMode ? 'Exit View' : 'Customer View';
       els.btnPitchMode.className = state.pitchMode
-        ? 'px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] border border-orange-300 text-white text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-sm'
-        : 'px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#EEF4FF] hover:bg-blue-100 border border-[#0055FF]/20 text-[#0055FF] text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-xs';
-      showToast(state.pitchMode ? '✨ Customer Pitch View ON — clean screen for customer!' : 'Returned to Full Consultant View');
+        ? 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FF6600] hover:bg-[#E55A00] border border-orange-300 text-white text-xs font-extrabold transition active:scale-95 flex items-center gap-1 shadow-sm'
+        : 'px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#EEF4FF] hover:bg-blue-100 border border-[#0055FF]/20 text-[#0055FF] text-xs font-extrabold transition active:scale-95 flex items-center gap-1 shadow-xs';
+      if (state.pitchMode) {
+        renderCustomerPitchBar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      showToast(state.pitchMode ? '✨ Customer View ON — skrin bersih & interaktif untuk pelanggan!' : 'Kembali ke Consultant View');
     });
 
     // =========================================================================
